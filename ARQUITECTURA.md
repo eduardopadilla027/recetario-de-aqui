@@ -1293,7 +1293,8 @@ Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLoca
   `!tools/mcp-recetario.js`: ese archivo se publica; el resto de `tools/` sigue fuera. La app web no cambia; sólo sube la versión.
 - *Verificado* en local con un servidor de Node que imita a Vercel: `initialize` (2025-06-18) → 200, notificación → 202,
   `tools/list` → 6, `buscar_recetas` "pastelón" con datos reales, JSON malo → 400, `GET` → 405, `OPTIONS` → 204.
-  Falta probarlo en Vercel después de subirlo (el `curl` de §7.18).
+  Publicado con `vercel --prod` y probado en https://recetariodeaqui.com/mcp: `initialize` → 200, notificación → 202,
+  `tools/list` → 6, `ver_receta` "arroz con gandules" para 4 → `arroz-gandules` sin error, `GET` → 405.
 
 ### 2026-12-06 — v4.61.0 · Servidor MCP: el recetario dentro de Claude
 - *Pedido:* un servidor MCP para el proyecto, con herramientas útiles y de sólo lectura.
