@@ -11,8 +11,9 @@
  * Así el asistente ve lo mismo que la persona en la app.
  *
  * El protocolo (JSON-RPC 2.0) está hecho a mano, sin paquetes: initialize, ping, tools/list y tools/call.
- * Lo usa tools/mcp-servidor.js (stdio, para Claude Code o Claude Desktop). `responder()` no sabe de stdio,
- * así que también serviría para una ruta HTTP si algún día se publica. */
+ * Lo usan tools/mcp-servidor.js (stdio, para Claude Code o Claude Desktop) y api/mcp.js (HTTP en Vercel,
+ * https://recetariodeaqui.com/mcp, v4.62): `responder()` no sabe de stdio ni de HTTP. Es el único archivo de tools/
+ * que se publica (.vercelignore). */
 
 const fs = require("fs");
 const path = require("path");

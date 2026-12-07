@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-12-06 · **Versión del documento:** 4.61.0 · **Versión de la app:** 4.61.0 (revisada el 6 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
+> **Última actualización:** 2026-12-06 · **Versión del documento:** 4.62.0 · **Versión de la app:** 4.62.0 (revisada el 6 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -109,6 +109,7 @@ cocine-a-gusto/
 ├── 404.html              página "No encontramos esa página" con buscador (Vercel la sirve sola) (§7.15)
 ├── css/receta.css        estilos de las páginas propias, de recetas.html y de la 404 (con tema oscuro)
 ├── api/consent-email.js  función de Vercel: envía el correo que confirma el consentimiento (§7.14)
+├── api/mcp.js            función de Vercel: el servidor MCP por HTTP en https://recetariodeaqui.com/mcp (§7.18)
 ├── marketing/            anuncios de Facebook e Instagram: build-ads.js (genera los PNG con Edge sin ventana),
 │                         ads/ (5 conceptos × feed 4:5 e historias 9:16) y GUIA-ANUNCIOS.md (textos, público,
 │                         presupuesto, calendario y reglas de Meta). No se publica (.vercelignore).
@@ -117,7 +118,8 @@ cocine-a-gusto/
 ├── tools/prerender.js    genera receta/, recetas.html, sitemap.xml y robots.txt (§7.15, §11)
 ├── tools/check-recipes.js revisa las recetas antes de publicar: falla si alguna está incompleta (§11, §12)
 ├── tools/mcp-servidor.js servidor MCP local (stdio) para Claude: 6 herramientas de sólo lectura (§7.18)
-├── tools/mcp-recetario.js las herramientas y el protocolo del servidor MCP; usa los scripts de js/ (§7.18)
+├── tools/mcp-recetario.js las herramientas y el protocolo del servidor MCP; usa los scripts de js/. ÚNICO archivo de
+│                         tools/ que se publica (lo usa api/mcp.js) (§7.18)
 ├── images/               (vacía: reservada para fotos)
 ├── icons/                iconos de la app (bandera sobre crema): apple-touch-icon 180, 192, 512, maskable 512, favicon 32;
 │                         og-image.png 1200×630 (vista previa al compartir el enlace, §7.7)
@@ -126,7 +128,8 @@ cocine-a-gusto/
 ├── .claude/launch.json   servidor local para la vista previa
 ├── .mcp.json             conecta el servidor MCP del recetario en Claude Code al abrir esta carpeta (§7.18)
 ├── .vercelignore         archivos que no se publican en Vercel
-├── vercel.json           redirecciones de www y de recetario-de-aqui.vercel.app a recetariodeaqui.com (§2); cleanUrls (/receta/<id>)
+├── vercel.json           redirecciones de www y de recetario-de-aqui.vercel.app a recetariodeaqui.com (§2); cleanUrls (/receta/<id>);
+│                         /mcp → /api/mcp y los archivos que lleva esa función (js/, tools/mcp-recetario.js) (§7.18)
 ├── ARQUITECTURA.md       este documento (fuente de verdad)
 └── CLAUDE.md             instrucciones para Claude Code: leer y actualizar este documento en cada cambio
 ```
@@ -927,20 +930,22 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
   tenía (el dueño no), borra sus copias de este navegador y, al final, la cuenta de Firebase Authentication.
   Probado con los emuladores de Authentication y Firestore: no queda nada de la cuenta.
 
-### 7.18 Servidor MCP para Claude (`tools/mcp-servidor.js`, `tools/mcp-recetario.js`, v4.61)
+### 7.18 Servidor MCP para Claude (`tools/mcp-servidor.js`, `tools/mcp-recetario.js`, `api/mcp.js`, v4.61–4.62)
 
 MCP (Model Context Protocol) deja que un asistente como Claude use el recetario desde la conversación: "¿qué cocino
 con pollo, papa y cilantro?", "un postre sin huevo ni leche en 30 minutos", "dame el arroz con gandules para 4".
-Es **local** (corre en la computadora del dueño, por stdio) y **de sólo lectura**: lee las recetas de `js/`; no cambia
-recetas ni toca Firebase ni los datos de los usuarios. No se publica en la web (`tools/` y `.mcp.json` están en `.vercelignore`).
+Es **de sólo lectura**: lee las recetas de `js/`; no cambia recetas ni toca Firebase ni los datos de los usuarios. Hay dos
+formas de conectarlo, con las mismas herramientas: **local** por stdio (`tools/mcp-servidor.js`, en la computadora del
+dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62). De `tools/` sólo se publica
+`mcp-recetario.js` (`.vercelignore`: `tools/*` y `!tools/mcp-recetario.js`); `.mcp.json` no se publica.
 
 - **Sin duplicar la app:** `tools/mcp-recetario.js` carga los mismos scripts de `js/` en Node (`vm`, como
   `tools/prerender.js`) y usa sus funciones: `smartSearch`, `advOk` y "lo que tengo" de `filters.js`, `estimateNutrition`,
   `getAdvisories`, `getSubstitutes`, `getPairings`, `GLOSSARY`, `PR_PRODUCE`, las épocas de `plans.js` y las familias.
   Lo que ve el asistente es lo mismo que ve la persona en la app; si cambia una receta o un filtro, el MCP lo sigue solo.
 - **Protocolo** (JSON-RPC 2.0 hecho a mano, sin paquetes, sólo Node): `initialize`, `ping`, `tools/list`, `tools/call`,
-  notificaciones sin respuesta y lotes (una lista de mensajes). `responder()` no depende de stdio, por si algún día se
-  quiere una ruta HTTP. `serverInfo.version` es `APP_VERSION`.
+  notificaciones sin respuesta y lotes (una lista de mensajes). `responder()` no depende de stdio: lo usan el servidor
+  local y la ruta HTTP. `serverInfo.version` es `APP_VERSION`.
 - **Herramientas** (todas con `readOnlyHint`; `idioma` "es" o "en" en todas):
 
 | Herramienta | Qué hace |
@@ -959,6 +964,17 @@ recetas ni toca Firebase ni los datos de los usuarios. No se publica en la web (
   `"recetario": { "command": "node", "args": ["C:\\Users\\EDUARDOP\\Desktop\\cocine-a-gusto\\tools\\mcp-servidor.js"] }`
   dentro de `mcpServers`; reiniciar Claude. Requiere Node (probado con v24). Prueba a mano:
   `echo {"jsonrpc":"2.0","id":1,"method":"tools/list"} | node tools/mcp-servidor.js`.
+- **Por URL (`api/mcp.js`, función de Vercel, v4.62):** transporte *Streamable HTTP* de MCP **sin estado**: `POST /mcp`
+  (la reescritura de `vercel.json` lo manda a `/api/mcp`) con un mensaje JSON-RPC o un lote → 200 con la respuesta en
+  JSON; si eran sólo notificaciones → 202 sin cuerpo. No hay `Mcp-Session-Id` ni flujo SSE: `GET` y `DELETE` dan 405;
+  `OPTIONS` responde CORS abierto (`*`), que no es riesgo porque todo es público y de sólo lectura. JSON malo → 400
+  (-32700); más de 64 KB → 413. Las recetas se cargan una vez por instancia (la primera llamada tarda un poco más).
+  Como `mcp-recetario.js` lee `js/*.js` con `fs` (Vercel no lo ve solo), `vercel.json` los incluye en la función con
+  `functions["api/mcp.js"].includeFiles`. Sin cuenta ni llave: cualquiera puede usarlo, igual que la web.
+  Conectarlo: claude.ai o Claude Desktop → Configuración → Conectores → Añadir conector personalizado → URL
+  `https://recetariodeaqui.com/mcp` (sin OAuth). Claude Code:
+  `claude mcp add --transport http recetario https://recetariodeaqui.com/mcp`. Prueba a mano:
+  `curl -s https://recetariodeaqui.com/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`.
 
 ### 7.2 Planes de comida (`js/plans.js`, ruta `#/planes`)
 - **Acceso:** enlace "Planes" / "Meal plans" en el menú y en el pie. Vista `<section id="view-plans">`; `route()` llama a
@@ -1267,6 +1283,17 @@ recetas ni toca Firebase ni los datos de los usuarios. No se publica en la web (
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-06 — v4.62.0 · Servidor MCP por URL (https://recetariodeaqui.com/mcp)
+- *Pedido:* un endpoint HTTP en Vercel para el MCP, para conectarlo por URL.
+- **Nuevo** `api/mcp.js`: función de Vercel con el transporte *Streamable HTTP* sin estado; usa `responder()` de
+  `tools/mcp-recetario.js`, así que son las mismas 6 herramientas de sólo lectura (§7.18).
+- **`vercel.json`:** reescritura `/mcp` → `/api/mcp` y `functions["api/mcp.js"].includeFiles` con `js/**` y
+  `tools/mcp-recetario.js` (los lee con `fs`). **`.vercelignore`:** `tools` pasa a `tools/*` con
+  `!tools/mcp-recetario.js`: ese archivo se publica; el resto de `tools/` sigue fuera. La app web no cambia; sólo sube la versión.
+- *Verificado* en local con un servidor de Node que imita a Vercel: `initialize` (2025-06-18) → 200, notificación → 202,
+  `tools/list` → 6, `buscar_recetas` "pastelón" con datos reales, JSON malo → 400, `GET` → 405, `OPTIONS` → 204.
+  Falta probarlo en Vercel después de subirlo (el `curl` de §7.18).
 
 ### 2026-12-06 — v4.61.0 · Servidor MCP: el recetario dentro de Claude
 - *Pedido:* un servidor MCP para el proyecto, con herramientas útiles y de sólo lectura.

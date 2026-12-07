@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "{js/**,tools/mcp-recetario.js}",
+      "maxDuration": 10
+    }
+  },
   "redirects": [
     {
       "source": "/(.*)",
@@ -23,6 +29,12 @@
       ],
       "destination": "https://recetariodeaqui.com/$1",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
     }
   ],
   "headers": [

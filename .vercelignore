@@ -2,6 +2,7 @@ ARQUITECTURA.md
 CLAUDE.md
 .claude
 firestore.rules
-tools
+tools/*
+!tools/mcp-recetario.js
 marketing
 .mcp.json
