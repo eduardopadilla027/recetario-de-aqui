@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-10-25 · **Versión del documento:** 4.60.0 · **Versión de la app:** 4.60.0 (revisada el 25 de octubre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
+> **Última actualización:** 2026-12-06 · **Versión del documento:** 4.61.0 · **Versión de la app:** 4.61.0 (revisada el 6 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -116,12 +116,15 @@ cocine-a-gusto/
 ├── tools/recipe-dates.js genera js/recipe-dates.js del historial de git (no se publica: .vercelignore) (§7.8, §11)
 ├── tools/prerender.js    genera receta/, recetas.html, sitemap.xml y robots.txt (§7.15, §11)
 ├── tools/check-recipes.js revisa las recetas antes de publicar: falla si alguna está incompleta (§11, §12)
+├── tools/mcp-servidor.js servidor MCP local (stdio) para Claude: 6 herramientas de sólo lectura (§7.18)
+├── tools/mcp-recetario.js las herramientas y el protocolo del servidor MCP; usa los scripts de js/ (§7.18)
 ├── images/               (vacía: reservada para fotos)
 ├── icons/                iconos de la app (bandera sobre crema): apple-touch-icon 180, 192, 512, maskable 512, favicon 32;
 │                         og-image.png 1200×630 (vista previa al compartir el enlace, §7.7)
 ├── manifest.webmanifest  nombre e iconos para la pantalla de inicio del celular (Android)
 ├── firestore.rules       reglas de seguridad de Cloud Firestore (se pegan en la consola de Firebase)
 ├── .claude/launch.json   servidor local para la vista previa
+├── .mcp.json             conecta el servidor MCP del recetario en Claude Code al abrir esta carpeta (§7.18)
 ├── .vercelignore         archivos que no se publican en Vercel
 ├── vercel.json           redirecciones de www y de recetario-de-aqui.vercel.app a recetariodeaqui.com (§2); cleanUrls (/receta/<id>)
 ├── ARQUITECTURA.md       este documento (fuente de verdad)
@@ -924,6 +927,39 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
   tenía (el dueño no), borra sus copias de este navegador y, al final, la cuenta de Firebase Authentication.
   Probado con los emuladores de Authentication y Firestore: no queda nada de la cuenta.
 
+### 7.18 Servidor MCP para Claude (`tools/mcp-servidor.js`, `tools/mcp-recetario.js`, v4.61)
+
+MCP (Model Context Protocol) deja que un asistente como Claude use el recetario desde la conversación: "¿qué cocino
+con pollo, papa y cilantro?", "un postre sin huevo ni leche en 30 minutos", "dame el arroz con gandules para 4".
+Es **local** (corre en la computadora del dueño, por stdio) y **de sólo lectura**: lee las recetas de `js/`; no cambia
+recetas ni toca Firebase ni los datos de los usuarios. No se publica en la web (`tools/` y `.mcp.json` están en `.vercelignore`).
+
+- **Sin duplicar la app:** `tools/mcp-recetario.js` carga los mismos scripts de `js/` en Node (`vm`, como
+  `tools/prerender.js`) y usa sus funciones: `smartSearch`, `advOk` y "lo que tengo" de `filters.js`, `estimateNutrition`,
+  `getAdvisories`, `getSubstitutes`, `getPairings`, `GLOSSARY`, `PR_PRODUCE`, las épocas de `plans.js` y las familias.
+  Lo que ve el asistente es lo mismo que ve la persona en la app; si cambia una receta o un filtro, el MCP lo sigue solo.
+- **Protocolo** (JSON-RPC 2.0 hecho a mano, sin paquetes, sólo Node): `initialize`, `ping`, `tools/list`, `tools/call`,
+  notificaciones sin respuesta y lotes (una lista de mensajes). `responder()` no depende de stdio, por si algún día se
+  quiere una ruta HTTP. `serverInfo.version` es `APP_VERSION`.
+- **Herramientas** (todas con `readOnlyHint`; `idioma` "es" o "en" en todas):
+
+| Herramienta | Qué hace |
+|---|---|
+| `buscar_recetas` | El buscador de la app (sinónimos, errores de escritura, ideas, "sin…") con los filtros: categoría, minutos en total, calorías por porción, dificultad, vegetariana/vegana, sin alérgenos y época. Devuelve id, nombre, tiempo, porciones, dificultad, calorías y enlace. |
+| `ver_receta` | Una receta por id (también ids viejos de `RECIPE_ALIASES`) o por nombre: ingredientes ajustados a las porciones pedidas (`parseLead`/`formatQty`, como el − / +), pasos, tiempos, nutrición por porción, alérgenos con sustitutos, alertas, manejo seguro, "combina con", glosario y enlace `/receta/<id>`. |
+| `que_cocino_con` | "¿Qué tengo en la nevera?": hasta 8 ingredientes, todos o cualquiera, con lo que le falta a cada receta; acepta los mismos filtros. |
+| `categorias` | Las 24 categorías con su clave y conteo, y sus familias; con una categoría, la lista de recetas de cada familia. |
+| `de_temporada` | Frutas, viandas y vegetales de temporada en la isla en un mes (y de todo el año) con cuántas recetas los usan, y la época (Navidad, Cuaresma, verano, Acción de Gracias, lluvia) con ejemplos. |
+| `glosario` | Las 25 palabras de la cocina boricua y sus sustitutos; una o todas. |
+
+- **Errores de uso** (receta que no existe, mes 13, dieta "keto"…) vuelven como resultado con `isError: true` y una
+  explicación para el asistente; los filtros y el idioma se limpian después de cada llamada.
+- **Conectarlo:** Claude Code toma `.mcp.json` de esta carpeta (pregunta una vez si se aprueba). Claude Desktop:
+  Configuración → Desarrollador → Editar configuración (`%APPDATA%\Claude\claude_desktop_config.json`) y añadir
+  `"recetario": { "command": "node", "args": ["C:\\Users\\EDUARDOP\\Desktop\\cocine-a-gusto\\tools\\mcp-servidor.js"] }`
+  dentro de `mcpServers`; reiniciar Claude. Requiere Node (probado con v24). Prueba a mano:
+  `echo {"jsonrpc":"2.0","id":1,"method":"tools/list"} | node tools/mcp-servidor.js`.
+
 ### 7.2 Planes de comida (`js/plans.js`, ruta `#/planes`)
 - **Acceso:** enlace "Planes" / "Meal plans" en el menú y en el pie. Vista `<section id="view-plans">`; `route()` llama a
   `showPlans()`; `showHome()` y `showRecipe()` la ocultan. Desde un plan, una receta se abre con `data-open` y "Atrás"
@@ -1231,6 +1267,23 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-06 — v4.61.0 · Servidor MCP: el recetario dentro de Claude
+- *Pedido:* un servidor MCP para el proyecto, con herramientas útiles y de sólo lectura.
+- **Nuevo** `tools/mcp-recetario.js` (herramientas y protocolo) y `tools/mcp-servidor.js` (stdio), sin paquetes: cargan
+  los scripts de `js/` como `tools/prerender.js` y usan el buscador, los filtros, la nutrición, los alérgenos, el
+  glosario y la temporada de la app. Seis herramientas: `buscar_recetas`, `ver_receta`, `que_cocino_con`,
+  `categorias`, `de_temporada` y `glosario` (§7.18).
+- **`.mcp.json`** para Claude Code y la configuración para Claude Desktop (§7.18). `.vercelignore` deja fuera `.mcp.json`
+  (`tools/` ya estaba fuera): nada de esto se publica. La app web no cambia; sólo sube la versión.
+- *Verificado* por stdio de punta a punta: `initialize` (versión de protocolo 2025-06-18), notificación, `ping`,
+  `tools/list` (6), cada herramienta con datos reales ("arroz con polo" → corrige a pollo, 62 recetas; postre sin huevo
+  ni leche en ≤ 30 min, 8; sopas veganas en inglés; arroz con gandules para 4 con nutrición, alertas y glosario; tres
+  leches con alérgenos y sustitutos; alias `mojito-isleno` → `mojo-isleno`; pollo + papa + cilantro, 4; 24 categorías
+  que suman 1,428; diciembre con 8 de temporada y Navidad, 141 recetas; recao), errores de uso, herramienta y método
+  desconocidos, JSON malo y lote. `ver_receta` con las 1,428 recetas en español y en inglés con el doble de porciones:
+  0 errores, todas con nutrición; las 24 categorías, los 12 meses y las 25 palabras del glosario sin errores.
+  *Falta* conectarlo en Claude (Desktop o Code) y preguntarle algo.
 
 ### 2026-10-25 — v4.60.0 · "Porciones" también en el móvil
 - *Pedido:* en las recetas del móvil no salía la palabra "Porciones" junto al − / + de los ingredientes (en la web sí).

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "recetario": {
+      "command": "node",
+      "args": ["C:\\Users\\EDUARDOP\\Desktop\\cocine-a-gusto\\tools\\mcp-servidor.js"]
+    }
+  }
+}
