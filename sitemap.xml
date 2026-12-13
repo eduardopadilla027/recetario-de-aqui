@@ -339,6 +339,9 @@
   <url><loc>https://recetariodeaqui.com/receta/albondigas-res-avena-horno</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/carne-guisada-viandas-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/albondigon</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/chicharron-bayamon</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/pinon-antiguo-habichuelas-tiernas</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/pastelon-carne-masa-antiguo</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-fricase</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-asado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-guisado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -409,6 +412,7 @@
   <url><loc>https://recetariodeaqui.com/receta/pollo-horno-viandas-mojo</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/picadillo-pavo-berenjena</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/salpicon-pollo-repollo</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/pollo-al-jerez</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/bacalao-guisado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/camarones-ajillo</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/chillo-frito</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -500,6 +504,7 @@
   <url><loc>https://recetariodeaqui.com/receta/pescado-salsa-calabaza-recao</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/camarones-guisados-gandules-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/funche-guisado-bacalao</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/majado-apio-bacalao-guisado</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/tortilla-espanola</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/revoltillo-bacalao</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/huevos-rellenos</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -591,6 +596,9 @@
   <url><loc>https://recetariodeaqui.com/receta/hummus-gandules-vegetales</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/rellenos-pana</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/empanadas-yuca-jueyes-loiza</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/macabeos-trujillo-alto</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/macabeos-veganos-lentejas</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/empanadas-ceti-arecibo</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-salchichas</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-carne-molida</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-atun</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
@@ -1012,6 +1020,7 @@
   <url><loc>https://recetariodeaqui.com/receta/dulce-ajonjoli-coco</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/budin-apio-coco</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/budin-mallorca</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/pilones-ajonjoli-guayaba</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/arroz-habichuelas</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/arroz-gandules</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/arroz-pollo</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>

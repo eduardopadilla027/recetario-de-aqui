@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.64.1 · **Versión de la app:** 4.64.1 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,438 en 24 categorías
+> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.65.0 · **Versión de la app:** 4.65.0 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,447 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -79,7 +79,7 @@ cocine-a-gusto/
 │   ├── recipes-2.js      recipes.push(...) — bebidas calientes y pastas, entre otras
 │   ├── recipes-3.js      recipes.push(...) — segunda ampliación (2026-09): cuchifritos, pana, bases…
 │   ├── recipes-4.js      recipes.push(...) — tercera ampliación (2026-10): clásicos, tragos tropicales, platos de pueblos, mariscos y frituras de playa, postres y dulces, más bebidas tropicales, pechugas y alitas, viandas, majados y aguacate, papas y malanga, cupcakes, bizcochos y panes dulces, gelatinas, flanes y bizcochos de calabaza, galletitas, ensaladas verdes y de granos y gazpachos, galletas (cucas, jengibre…) y más postres, pies tropicales y salsas para carnes y pollo, yogures tropicales, paellas, recetas a la parrilla y al carbón, adobos criollos, parmesanas, milanesas y recetas con Nutella, dulces de frutas tropicales, berenjena y hojaldre, cheesecakes tropicales, más tragos tropicales, más emparedados, más sopas, cremas y asopaos, más arroces y granos, recetas vegetarianas, y más pescados y mariscos, salsas y aderezos, y cereales, más postres tropicales, tragos sin alcohol, más tés, otros cortes de carnes y aves, tés tradicionales, más entremeses y frituras, más vegetales y viandas, bizcochos mojados y de sabores, panqueques, más arroces, recetas veganas, desayunos y meriendas veganos, más salsas y aderezos y platos fuertes veganos, y dulces y salsas de grosella, en cuarenta y tres tandas (ver §13)
-│   ├── recipes-5.js      recipes.push(...) — cuarta ampliación (2026-10): más veganas y vegetarianas (tanda 44), postres puertorriqueños (tanda 45), frutas tropicales de la isla (tanda 46), pescados y mariscos (tanda 47), jugos y bebidas tropicales (tanda 48), sopas, asopaos, pastas y panes dulces (tanda 49) carnes y aves (tanda 50), salsas, aderezos y huevos (tanda 51) , veganas con proteína para los planes (tanda 57: desayunos, platos y meriendas), batidas y champolas (tanda 58), nutritivas boricuas de carnes, aves, pescado, granos, arroces y viandas (tanda 59) bizcochos, galletitas y brazos gitanos (tanda 60) bebidas, cócteles y un brazo gitano de pistacho y guayaba (tanda 61) y mallorcas y dulces de repostería (tanda 62), ver §13
+│   ├── recipes-5.js      recipes.push(...) — cuarta ampliación (2026-10): más veganas y vegetarianas (tanda 44), postres puertorriqueños (tanda 45), frutas tropicales de la isla (tanda 46), pescados y mariscos (tanda 47), jugos y bebidas tropicales (tanda 48), sopas, asopaos, pastas y panes dulces (tanda 49) carnes y aves (tanda 50), salsas, aderezos y huevos (tanda 51) , veganas con proteína para los planes (tanda 57: desayunos, platos y meriendas), batidas y champolas (tanda 58), nutritivas boricuas de carnes, aves, pescado, granos, arroces y viandas (tanda 59) bizcochos, galletitas y brazos gitanos (tanda 60) bebidas, cócteles y un brazo gitano de pistacho y guayaba (tanda 61) y mallorcas y dulces de repostería (tanda 62), platos tradicionales que faltaban buscados por el agente (tanda 63) y platos de pueblo y de antes (tanda 64: Trujillo Alto, Arecibo, Bayamón…), ver §13
 │   ├── nutrition-usda.js GENERADO (tools/usda/): número FDC y valores oficiales del USDA de cada alimento (§8)
 │   ├── nutrition.js      tabla de alimentos y estimación nutricional (estimateNutrition)
 │   ├── advisories.js     alérgenos, alertas y manejo seguro (getAdvisories)
@@ -204,18 +204,18 @@ Definidas en `js/app.js`: nombre ES/EN (`translations.*.categories`), icono (`ca
 | granos | Granos y Legumbres | 35 |
 | ensaladas | Ensaladas | 43 |
 | sopas | Sopas | 72 |
-| carnes | Carnes | 85 |
-| aves | Aves | 70 |
-| pescados | Pescado y Mariscos | 91 |
+| carnes | Carnes | 88 |
+| aves | Aves | 71 |
+| pescados | Pescado y Mariscos | 92 |
 | huevos | Huevos y Queso | 23 |
-| entremeses | Croquetas, Buñuelos y Pastelillos | 68 |
+| entremeses | Croquetas, Buñuelos y Pastelillos | 71 |
 | pastas | Pastas | 31 |
 | bizcochos | Bizcochos | 62 |
 | galletitas | Galletitas | 50 |
 | pasteles_dulces | Pasteles Dulces | 32 |
 | panes | Pan y Panecillos | 63 |
 | emparedados | Emparedados | 35 |
-| postres | Helados, Budines, Flan y Otros Postres | 148 |
+| postres | Helados, Budines, Flan y Otros Postres | 149 |
 | arroces | Arroces y Habichuelas | 68 |
 | vegetales | Vegetales y Viandas | 106 |
 | salsas | Salsas y Aderezos | 78 |
@@ -691,7 +691,7 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
   primero y la lista de la época) siguen la corrección del administrador.
 - **Fecha de ingreso:** `RECIPE_ADDED` en `js/recipe-dates.js`, GENERADO por `node tools/recipe-dates.js` desde el
   historial de git (fecha del commit que escribió la línea `id: "…"`; las que aún no están en un commit, la de hoy).
-  Hoy: 161 del 28 de junio de 2026, 275 del 28 de septiembre, 144 del 9 de octubre, 313 del 10, 109 del 11, 112 del 17, 202 del 18, 112 del 25 de octubre y 10 del 13 de diciembre (las 4 recetas que cambiaron de id en la v4.30 salen con la fecha del cambio).
+  Hoy: 161 del 28 de junio de 2026, 275 del 28 de septiembre, 144 del 9 de octubre, 313 del 10, 109 del 11, 112 del 17, 202 del 18, 112 del 25 de octubre y 19 del 13 de diciembre (las 4 recetas que cambiaron de id en la v4.30 salen con la fecha del cambio).
   Se carga con `loadScript()` sólo al abrir el panel. **Después de añadir recetas, hay que volver a generarlo** (§11).
 - **Seguridad (`firestore.rules`, `match /recipeMeta/{id}`):** leer, cualquiera que entre; escribir y borrar, sólo
   administradores, con sólo esas 3 claves, `seasons` entre `todo`, `navidad`, `cuaresma`, `verano`, `gracias` y `lluvia`
@@ -891,7 +891,7 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
 - **Por qué:** la app usa `#/receta/<id>`, y para Google todo lo que va después de `#` es la portada: ninguna receta salía
   en las búsquedas ("receta de pernil") y todos los enlaces compartidos se veían iguales (título, texto y bandera).
 - **`node tools/prerender.js`** (sin dependencias; carga los scripts en `vm` como el navegador) genera:
-  `receta/<id>.html` (1,438 páginas, ≈ 9 MB en total), servidas en **`/receta/<id>`** gracias a `"cleanUrls": true` en
+  `receta/<id>.html` (1,447 páginas, ≈ 9 MB en total), servidas en **`/receta/<id>`** gracias a `"cleanUrls": true` en
   `vercel.json`. Cada una es ligera y se lee sin JavaScript: título y descripción propios, `canonical`, Open Graph y
   Twitter con el nombre del plato, tiempo de preparación y total, porciones, calorías estimadas, alérgenos, ingredientes y
   pasos en español y en inglés, seis recetas de la misma categoría y el botón **"Abrir en la app"** (`/#/receta/<id>`:
@@ -999,8 +999,8 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
   manzana o pacana (116 → 92). Cuaresma ya no toma platos de carnes o aves ni con carne en el nombre
   (`CUARESMA_MEAT_RX`: patitas de cerdo, chorizo, cordero, pollo, salchichas…; "sin carne" sí cuenta) (229 → 221).
   **v4.64.1:** Navidad cuenta también los lerenes y los guanimes (`leren|guanime`), que las fuentes ponen en la mesa de
-  Navidad: Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano. Hoy (v4.64.1): Navidad 144, Cuaresma 223, verano
-  383, lluvia 218, Acción de Gracias 93; 599 son de todo el año.
+  Navidad: Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano. Hoy (v4.65.0): Navidad 145, Cuaresma 225, verano
+  383, lluvia 219, Acción de Gracias 93; 605 son de todo el año.
 - **Enlace directo:** `?epoca=navidad` (o `cuaresma`, `verano`, `gracias`, `lluvia`) abre la pestaña en esa época
   (`applyUrlParams()`), para anuncios y para compartir.
 
@@ -1198,7 +1198,7 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
 - `estimateNutrition(receta)` lee cada línea de `ingredients.es`: cantidad + unidad → gramos → nutrientes. Devuelve
   totales, valores por porción, cuántas líneas contó y cuáles **no pudo contar** (`missing`).
 - La interfaz la presenta como **estimación** y lista lo no contado. % de valor diario con `NUTRI_DV` (dieta de 2,000 kcal).
-- **Objetivo de calidad:** ninguna receta con ingredientes sin contar (hoy: 0 de 1,438). Si una receta nueva usa un alimento
+- **Objetivo de calidad:** ninguna receta con ingredientes sin contar (hoy: 0 de 1,447). Si una receta nueva usa un alimento
   que no está, se añade a `NUTRI_FOODS` en su sección (aves, cerdo, res, pescados, lácteos, harinas, dulces, legumbres,
   viandas, frutas, bebidas, grasas y condimentos).
 
@@ -1323,6 +1323,40 @@ añadido, lo descartado y por qué, y propuestas para las reglas de las épocas.
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-13 — v4.65.0 · 9 platos de pueblo y de antes que faltaban (segunda tanda del agente)
+- *Pedido:* otra tanda de 10 a 15 platos puertorriqueños que aún no estuvieran, buscados por el agente de §11.1 en otros
+  rincones (montaña, costa sur y oeste, islas, Semana Santa y Reyes, dulces de kiosco, panes y desayunos de antes),
+  como versiones propias (sin copiar texto, cantidades ni pasos) y con fuentes que los confirmen. Calidad antes que
+  cantidad: sólo se añadieron 9, los que tenían fuentes; el resto se descartó (lo explica el informe del agente).
+- **Recetas** (`js/recipes-5.js`, tanda 64; 1,438 → 1,447): **Macabeos (Trujillo Alto)** (Croquetas y Pastelillos; la
+  fritura de masa de guineo hervido y majado con grumitos, rellena de carne, en medialuna; Primera Hora, Foro Noticioso y
+  el Festival del Macabeo de cada diciembre), **Macabeos Veganos con Picadillo de Lentejas** (la misma masa con proteína
+  de lentejas), **Empanadas de Cetí (Arecibo)** (masa de guineo verde, yautía y calabaza con caldo de pescado, rellena de
+  cetí guisado y hecha en la plancha; Primera Hora y el Festival del Cetí), **Chicharrón de Bayamón (Frito Dos Veces)**
+  (Carnes; sólo con sal, frito dos veces en su manteca; Primera Hora, Discover Puerto Rico y el Festival del Chicharrón),
+  **Piñón a la Antigua (con Habichuelas Tiernas, en Sartén)** y **Pastelón de Carne en Masa (a la Antigua)** (Carnes; las
+  formas de los recetarios criollos de mediados del siglo XX: el piñón de lascas de amarillo, picadillo con habichuelas
+  tiernas y huevo, y el pastelón como pastel de carne en masa), **Pollo al Jerez** (Aves; de herencia española, en
+  *Puerto Rican Cookery* de Carmen Aboy Valldejuli), **Majado de Apio con Bacalao Guisado** (Pescados; plato de Semana
+  Santa según EFE en Metro Puerto Rico) y **Pilones de Ajonjolí y Guayaba** (Postres; la paleta boricua de kioscos y
+  fiestas; Primera Hora). Sólo los tres de pueblo llevan el pueblo en el nombre.
+- **Épocas** (`autoSeasonsOf()`, sin cambiar las reglas): majado de apio con bacalao → Cuaresma y lluvia; macabeos
+  veganos → Cuaresma (por las lentejas); pastelón de carne en masa → Navidad (por "pastelón de"); los otros seis → todo el
+  año. Hoy: Navidad 145, Cuaresma 225, verano 383, lluvia 219, Acción de Gracias 93; 605 de todo el año. Las
+  propuestas (empanadas de cetí en Cuaresma, macabeos en Navidad, el pastelón en masa fuera de Navidad) quedan para el
+  administrador: corregirlas en la ficha interna (§7.8) o cambiar las reglas.
+- **Nutrición:** todos los alimentos ya estaban en `NUTRI_FOODS` (`js/nutrition-usda.js` no cambia); 0 de 1,447 recetas
+  con ingredientes sin contar. El pastelón en masa usa mantequilla y no manteca vegetal (menos grasa trans).
+- **Iconos** (`js/app.js`): `dishIcons` con "macabeo" (🥟, para que los veganos no salgan con la carne del "picadillo")
+  y "pilon" (🍭, antes salía el flan); en `meatIcons.carnes`, `^pinon` → plátano maduro (como el piñón vegetariano) y
+  `^pastelon de carne en masa` → 🥧. Ninguna otra receta cambia de icono.
+- **Alérgenos y alertas:** sin ingredientes nuevos con alérgenos. Las empanadas de cetí marcan pescado (cetí y caldo);
+  el pollo al jerez, sulfitos (vino) y la alerta de alcohol cocinado; los pilones, ajonjolí, miel (bebés) y azúcar.
+- *Verificado:* `node tools/check-recipes.js` 0 errores y 0 avisos; en Node (`vm`), 1,447 recetas con ids únicos,
+  categorías válidas, ES/EN con las mismas líneas y ninguna con `missing`; iconos de todas las recetas iguales antes y
+  después salvo las 9 nuevas; `node tools/recipe-dates.js` (19 del 13 de diciembre) y `node tools/prerender.js` (1,447
+  páginas, sitemap con 1,449 direcciones). Falta probarlas en el navegador (§11 paso 6) antes de publicar.
 
 ### 2026-12-13 — v4.64.1 · Lerenes y guanimes, platos de Navidad
 - *Pedido:* aplicar la propuesta del agente (v4.64.0): que los lerenes y los guanimes cuenten como platos de Navidad.

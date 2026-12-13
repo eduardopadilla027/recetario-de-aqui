@@ -18,7 +18,7 @@ const CONTACT_EMAIL = "recetariodeaqui@gmail.com"; // pie de página y pantalla 
 // Versión de la app = "Versión del documento" de ARQUITECTURA.md, y la fecha de su última actualización.
 // Se cambian juntas en cada commit (§13); también el texto inicial de #footer-text en index.html. Desde v4.30 la
 // versión sólo sale en el pie (#site-author, en el inicio, es la frase de bienvenida).
-const APP_VERSION = "4.64.1";
+const APP_VERSION = "4.65.0";
 const APP_REVISED = "2026-12-13";
 /* El número de recetas sale de los datos (v4.30): el total exacto, el mismo que ve el administrador.
    Antes decía "Más de 1,000" redondeado hacia abajo, y quien contaba no lo podía comprobar. */
@@ -335,6 +335,7 @@ const CHULETA = "svg:ic-chuleta";
 const CHURRASCO = "svg:ic-churrasco";
 
 const dishIcons = [
+  ["macabeo", "🥟"], ["pilon", "🍭"], // tanda 64: macabeos de Trujillo Alto (también los veganos) y pilones de ajonjolí
   ["sopa", "🍲"], ["asopao", "🍲"], ["sancocho", "🍲"], ["caldo", "🍲"], ["sopon", "🍲"], ["mondongo", "🍲"], ["crema de calabaza", "🍲"], ["crema de pana", "🍲"], ["crema de yautia", "🍲"],
   ["ensalada", "🥗"], ["serenata", "🥗"], ["ensalada de frutas", "🍇"],
   ["salsa", "🍅"], ["mojo isleno", "🍅"], ["gazpacho", "🍅"], ["gazpacho de bacalao", "🐟"], ["gazpacho de mango", "🥭"], ["salsa de mango", "🥭"],
@@ -410,6 +411,8 @@ const meatIcons = {
     [/^pierna de cordero/, "svg:ic-corte-pierna-cordero"],
     [/^chuletitas de cordero/, "svg:ic-corte-chuletas-cordero"],
     [/^lomo de cerdo al horno/, "svg:ic-pernil"], // tanda 50
+    [/^pinon/, MADURO], // tanda 64: el piñón a la antigua, con el plátano maduro como el piñón vegetariano
+    [/^pastelon de carne en masa/, "🥧"], // tanda 64: el pastelón de antes, un pastel de carne en masa
     [/chuleta|churrasco|albondig|longaniza|salchicha|morcilla|conejo|pincho|mofongo|^pasteles/, null],
     [/jamonilla/, "svg:ic-jamonilla"],
     [/napolitana/, "svg:ic-parmesana"],
