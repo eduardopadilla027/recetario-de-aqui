@@ -291,6 +291,8 @@ svg.icon:has(> use[href="#i-heart"]) { color: var(--heart-red); }
 .cat-tile .cover-emoji { font-size: 2.2rem; }
 /* Pestaña "Listas en 30 minutos o menos" (v4.42): el rayo en vez de un plato. */
 .cover-quick .icon { width: 2.4rem; height: 2.4rem; fill: #A65A0C; }
+/* Pestaña "Recetas de la época" (v4.63): un calendario en vez de un plato. */
+.cover-season .icon { width: 2.4rem; height: 2.4rem; stroke: #3F7A2F; stroke-width: 2; }
 .cat-tile-body { padding: var(--s-3) var(--s-3) var(--s-4); display: flex; flex-direction: column; gap: 2px; }
 .cat-tile-name { font-weight: 600; font-size: .95rem; line-height: 1.3; }
 .cat-tile-count { font-size: .875rem; color: var(--ink-3); }
@@ -365,6 +367,11 @@ svg.icon:has(> use[href="#i-heart"]) { color: var(--heart-red); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
 .chip[aria-pressed="true"] .icon { fill: currentColor; }
 .chip-clear { border-style: dashed; }
+/* Barra de épocas de "Recetas de la época" (v4.63) */
+.season-bar { margin-top: var(--s-2); }
+.season-bar .season-count { font-weight: 500; opacity: .75; }
+.season-bar .season-now { font-weight: 500; }
+.season-note { margin-top: 6px; font-size: .875rem; color: var(--ink-3); }
 
 /* Lo que entendió el buscador inteligente */
 .search-understood { display: flex; flex-direction: column; gap: 4px; margin: 6px 0 0; font-size: .875rem; color: var(--ink-2, #5B4636); }
@@ -655,7 +662,7 @@ svg.icon:has(> use[href="#i-heart"]) { color: var(--heart-red); }
   .cat-tile-count { font-size: .875rem; }
   .cat-tile[aria-pressed="true"] .cat-tile-body::after { margin-top: 2px; font-size: .875rem; }
   /* La pestaña de las rápidas a lo ancho: su nombre es largo y en media columna salía en 4 líneas (v4.43). */
-  .cat-tile-quick { grid-column: 1 / -1; }
+  .cat-tile-quick, .cat-tile-season { grid-column: 1 / -1; }
   /* Tarjetas compactas (v4.43): el plato a la izquierda y el nombre a la derecha. Antes cada tarjeta
      medía ~440 px con un dibujo pequeño en medio, y una categoría de 147 recetas no se acababa. */
   .recipe-grid { grid-template-columns: 1fr; gap: var(--s-2); }

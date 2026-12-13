@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-12-06 · **Versión del documento:** 4.62.0 · **Versión de la app:** 4.62.0 (revisada el 6 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
+> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.63.0 · **Versión de la app:** 4.63.0 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,428 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -22,6 +22,8 @@ Recetario digital de **cocina tradicional puertorriqueña**, bilingüe (español
   ingredientes y Mi recetario con colecciones, notas y "la hice" (§7.10), "¿Qué tengo en la nevera?" y filtros
   combinables (§7.11), frutas y viandas de temporada en la isla (§7.12), medidas en gramos y °C, y uso sin internet con
   barra de abajo en el celular (§7.13).
+- **Recetas de la época (v4.63):** pestaña en "Explora por categoría" con los platos de Navidad, Cuaresma y Semana Santa,
+  verano y playa, días de lluvia y Acción de Gracias; abre en la época de hoy (§7.19).
 - **Nutrición con datos oficiales del USDA** (FoodData Central, con el número de cada alimento), etiqueta completa como
   la de la FDA y planes revisados contra las Guías Alimentarias 2025–2030, con objetivos de Diabetes y Presión alta (§8, §7.2).
 - **Se entra con el correo electrónico (v4.41):** para ver las recetas hay que registrarse. La persona escribe su correo;
@@ -126,6 +128,8 @@ cocine-a-gusto/
 ├── manifest.webmanifest  nombre e iconos para la pantalla de inicio del celular (Android)
 ├── firestore.rules       reglas de seguridad de Cloud Firestore (se pegan en la consola de Firebase)
 ├── .claude/launch.json   servidor local para la vista previa
+├── .claude/agents/buscador-recetas-boricuas.md  agente de Claude Code que busca platos boricuas que faltan y los
+│                         añade siguiendo este documento (§11.1; no se publica: .vercelignore)
 ├── .mcp.json             conecta el servidor MCP del recetario en Claude Code al abrir esta carpeta (§7.18)
 ├── .vercelignore         archivos que no se publican en Vercel
 ├── vercel.json           redirecciones de www y de recetario-de-aqui.vercel.app a recetariodeaqui.com (§2); cleanUrls (/receta/<id>);
@@ -678,7 +682,7 @@ Sin `apiKey` la app se usa igual sin cuenta; "Entrar" muestra "Acceso sin config
   **Cambiar temporada**. Buscador (nombre ES/EN o id, sin acentos), filtros por categoría y por temporada (o "Corregidas
   a mano"), orden (más recientes, más antiguas, A–Z), resumen "Ingresos por día" y **Exportar CSV** de lo filtrado.
   En el celular, la tabla se ve en fichas como la de usuarios.
-- **Temporada recomendada:** `autoSeasonsOf()` en `plans.js` aplica las reglas de `SEASONS` (Navidad, Cuaresma y Semana
+- **Temporada recomendada:** `autoSeasonsOf()` en `plans.js` aplica las reglas de `SEASONS` (afinadas en v4.63, §7.19) (Navidad, Cuaresma y Semana
   Santa, verano y playa, Acción de Gracias, días de lluvia); una receta puede tener varias, o `["todo"]` (todo el año).
   El administrador la corrige con casillas ("Todo el año" quita las demás): se guarda en Firestore `recipeMeta/{id}` =
   `{ seasons, updatedBy, updatedAt }`; "Volver a la automática" borra el documento. Si queda igual a la automática no se
@@ -976,6 +980,28 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
   `claude mcp add --transport http recetario https://recetariodeaqui.com/mcp`. Prueba a mano:
   `curl -s https://recetariodeaqui.com/mcp -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'`.
 
+### 7.19 Recetas de la época (`js/app.js`, `js/plans.js`, v4.63)
+
+- **Pestaña** en "Explora por categoría", después de "Listas en 30 minutos o menos" (`seasonTileHTML()`): un
+  calendario verde, "Recetas de la época" y "<época> · N recetas". Al pulsarla abre la **época de hoy**
+  (`currentEpoch()`: `autoSeason()` de `plans.js`; en las semanas que no son de ninguna, la próxima del año). Es una
+  pestaña más: elegirla quita la categoría y las rápidas, y elegir una categoría o las rápidas la apaga. "Quitar
+  filtros" también.
+- **Resultados:** título "Recetas de la época · <época>", agrupados por categoría como las rápidas. Debajo del conteo,
+  `#season-bar` con una pastilla por época y su número, la de hoy primero ("· ahora") y luego en el orden del año
+  (`SEASON_YEAR`: Cuaresma, verano, lluvia, Acción de Gracias, Navidad), y `#season-note` explicando que la de ahora sale
+  por la fecha. Se combina con "≤ 30 min", favoritas, la búsqueda y los filtros.
+- **Qué recetas son de cada época:** las mismas que usan los planes y la ficha interna: `seasonsOf()` → las reglas de
+  `SEASONS` por nombre y categoría, o la corrección del administrador (`RECIPE_SEASONS`, §7.8). Al llegar las correcciones
+  de Firestore, `loadRecipeSeasons()` vuelve a pintar la pestaña. Nombres de las épocas: `PLAN_T.<idioma>.seasons`.
+- **Reglas afinadas (v4.63):** Acción de Gracias ya no cuenta cualquier "relleno" (huevos, tostones, sorullitos,
+  panqueques…) ni cualquier pie: sí pavo, pollo, lomo y gallinitas rellenos, mofongos rellenos y pies de calabaza, batata,
+  manzana o pacana (116 → 92). Cuaresma ya no toma platos de carnes o aves ni con carne en el nombre
+  (`CUARESMA_MEAT_RX`: patitas de cerdo, chorizo, cordero, pollo, salchichas…; "sin carne" sí cuenta) (229 → 221). Hoy:
+  Navidad 141, Cuaresma 221, verano 381, lluvia 216, Acción de Gracias 92; 598 son de todo el año.
+- **Enlace directo:** `?epoca=navidad` (o `cuaresma`, `verano`, `gracias`, `lluvia`) abre la pestaña en esa época
+  (`applyUrlParams()`), para anuncios y para compartir.
+
 ### 7.2 Planes de comida (`js/plans.js`, ruta `#/planes`)
 - **Acceso:** enlace "Planes" / "Meal plans" en el menú y en el pie. Vista `<section id="view-plans">`; `route()` llama a
   `showPlans()`; `showHome()` y `showRecipe()` la ocultan. Desde un plan, una receta se abre con `data-open` y "Atrás"
@@ -1262,6 +1288,17 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
    completos, sólo °F…) y generar las páginas: `node tools/prerender.js` (§7.15). Las dos cosas van en el mismo commit.
 9. Actualizar **este documento** (conteos de §6, encabezado y §13) en el mismo commit.
 
+### 11.1 Agente que busca recetas nuevas (`.claude/agents/buscador-recetas-boricuas.md`, v4.63)
+
+Agente de Claude Code para ampliar el recetario. Se le pide en Claude Code dentro de esta carpeta ("busca recetas
+boricuas que falten", "una tanda de Cuaresma", "platos de Loíza") o con `/agents`. Lo que hace, en este orden:
+lee este documento (§5, §6, §7.19, §8, §9, §11, §12, §13), saca la lista de las recetas que ya hay para no repetir,
+investiga en la web platos tradicionales que faltan (por pueblo, época, herencia y categoría) anotando la fuente de cada
+uno, y los escribe como **versiones propias** (nunca copia texto, cantidades ni pasos; no inventa orígenes) siguiendo
+§11 paso a paso. Luego verifica (§12), comprueba la época que les da `autoSeasonsOf()` y actualiza este documento y la
+versión (§13). **No hace commit, ni push, ni publica**, no borra recetas ni toca Firebase: entrega un informe con lo
+añadido, lo descartado y por qué, y propuestas para las reglas de las épocas.
+
 ## 12. Verificación
 
 `node tools/check-recipes.js` revisa los datos (falla con código 1). Además, la verificación de cada cambio se hace:
@@ -1283,6 +1320,25 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-13 — v4.63.0 · Pestaña "Recetas de la época" y agente que busca recetas nuevas
+- *Pedido:* una pestaña de recetas asociadas a la época o temporada, con las recetas que ya existen; y un agente que
+  busque recetas nuevas de la cocina puertorriqueña guiándose por este documento.
+- **Pestaña "Recetas de la época"** (`js/app.js`, `index.html`, `css/styles.css`; §7.19): en "Explora por categoría",
+  abre la época de hoy (diciembre: Navidad, 141 recetas) con una barra para cambiar a Cuaresma y Semana Santa, verano y
+  playa, días de lluvia o Acción de Gracias; enlace `?epoca=…`. Usa las épocas que ya tenían los planes y la ficha
+  interna (`seasonsOf()`, con las correcciones del administrador); `recipe-admin.js` vuelve a pintarla al llegar.
+- **Reglas de las épocas afinadas** (`js/plans.js`; §7.19): Acción de Gracias 116 → 92 (fuera "relleno" y "pie de"
+  sueltos) y Cuaresma 229 → 221 (fuera los platos con carne). Afecta también a los planes y a la ficha interna.
+- **Agente** `.claude/agents/buscador-recetas-boricuas.md` (§11.1): investiga platos que faltan y los añade con el
+  procedimiento de §11 y la verificación de §12; no hace commit ni publica. No se publica en la web (`.claude` está en
+  `.vercelignore`).
+- Sin recetas nuevas: los conteos de §6 no cambian (1,428).
+- *Verificado* en el navegador (servidor local): la pestaña muestra "Navidad · 141 recetas", abre con el título, la barra
+  (Navidad "· ahora" 141, Cuaresma 221, verano 381, lluvia 216, Acción de Gracias 92) y los grupos por categoría; cambiar
+  de época, elegir Postres (la apaga), inglés ("Recipes for the season · Christmas"), "Quitar filtros" y
+  `?epoca=verano`; 375 px sin desborde horizontal; sin errores de consola de la app. `node tools/check-recipes.js`: 0
+  errores.
 
 ### 2026-12-06 — v4.62.0 · Servidor MCP por URL (https://recetariodeaqui.com/mcp)
 - *Pedido:* un endpoint HTTP en Vercel para el MCP, para conectarlo por URL.

@@ -423,11 +423,15 @@ const kidsOk = (r) => typeof sKidSafe !== "function" || sKidSafe(r);
 /* ── Épocas: platos típicos por nombre (y categoría) ── */
 const SEASONS = {
   navidad: (r, nm) => /coquito|pastel(es|on)? de|pasteles|pernil|lechon|gandul|tembleque|arroz con dulce|ponche|majarete|morcilla|pitorro|turron|guineito|cazuela|mazamorra|flan|budin|bienmesabe|polvo de amor|besito|mantecadito|polvoron|jamon glaseado|ensalada de papa|ensalada de coditos/.test(nm),
-  cuaresma: (r, nm) => r.category === "pescados" || /bacalao|serenata|gazpacho|atun|sardina|camaron|pescado|chillo|mero|pulpo|carrucho|juey|habichuela|garbanzo|lenteja|tortilla espanola|majarete|arroz con dulce/.test(nm),
+  // Cuaresma: pescado, mariscos y granos, pero nunca un plato con carne en el nombre (v4.63).
+  cuaresma: (r, nm) => !["carnes", "aves"].includes(r.category) && !CUARESMA_MEAT_RX.test(nm) && (r.category === "pescados" || /bacalao|serenata|gazpacho|atun|sardina|camaron|pescado|chillo|mero|pulpo|carrucho|juey|habichuela|garbanzo|lenteja|tortilla espanola|majarete|arroz con dulce/.test(nm)),
   verano: (r, nm) => ["ensaladas", "jugos"].includes(r.category) || /ceviche|parrilla|carbon|pincho|limber|piragua|helado|frio|fria|coco|mango|parcha|pina|playa|alcapurria|bacalaito|empanadilla|pastelillo|tostones|sandia|yogur|paleta|gazpacho/.test(nm),
-  gracias: (r, nm) => /pavo|pavochon|calabaza|batata|mofongo relleno|relleno|arroz con gandules|pie de|flan de calabaza|cranberry|arandano/.test(nm),
+  // Acción de Gracias (v4.63): ya no cuenta cualquier "relleno" (huevos, tostones, sorullitos…) ni cualquier pie;
+  // sí los asados rellenos de la mesa y los pies de otoño.
+  gracias: (r, nm) => /pavo|pavochon|calabaza|batata|mofongo relleno|(pollo|lomo de cerdo|gallinitas?)( \(cornish hens\))? rellen|arroz con gandules|pie de (calabaza|batata|manzana|pacana|nuez)|flan de calabaza|cranberry|arandano/.test(nm),
   lluvia: (r, nm) => r.category === "sopas" || (r.category === "calientes" && !(typeof TEA_HIGH !== "undefined" && TEA_HIGH.has(r.id))) || /asopao|sancocho|caldo|sopon|guisad|fricase|chocolate caliente|avena|cafe con leche|majarete|mazamorra|crema de/.test(nm)
 };
+const CUARESMA_MEAT_RX = /\b(cerdo|chorizo|cordero|pollo|salchichas?|pernil|res|carne(?! de jueyes)|jamon|tocino|tocineta|pavo|cabro|conejo|chuletas?|costillas?|longaniza|lechon|patitas)\b(?<!sin carne)/;
 /* Temporada recomendada de cada receta: la que dan las reglas de arriba (puede ser más de una) o
    la que fijó un administrador en #/admin → Recetas (Firestore recipeMeta, js/recipe-admin.js).
    ["todo"] = todo el año (no se adelanta en ninguna época). */

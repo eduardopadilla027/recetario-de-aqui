@@ -18,8 +18,8 @@ const CONTACT_EMAIL = "recetariodeaqui@gmail.com"; // pie de página y pantalla 
 // Versión de la app = "Versión del documento" de ARQUITECTURA.md, y la fecha de su última actualización.
 // Se cambian juntas en cada commit (§13); también el texto inicial de #footer-text en index.html. Desde v4.30 la
 // versión sólo sale en el pie (#site-author, en el inicio, es la frase de bienvenida).
-const APP_VERSION = "4.62.0";
-const APP_REVISED = "2026-12-06";
+const APP_VERSION = "4.63.0";
+const APP_REVISED = "2026-12-13";
 /* El número de recetas sale de los datos (v4.30): el total exacto, el mismo que ve el administrador.
    Antes decía "Más de 1,000" redondeado hacia abajo, y quien contaba no lo podía comprobar. */
 /* Lo que se muestra en la portada: "Más de 1,000 recetas", no el total exacto (que cambia con cada
@@ -75,6 +75,11 @@ const translations = {
     showing: "Mostrando",
     quickTitle: "Listas en 30 minutos o menos",
     quickShort: "Recetas rápidas",
+    seasonTitle: "Recetas de la época",
+    seasonHeading: (name) => `Recetas de la época · ${name}`,
+    seasonPick: "Elija la época",
+    seasonNow: "ahora",
+    seasonNote: "Platos típicos de cada época en Puerto Rico. La de ahora sale según la fecha de hoy.",
     results: "Resultados",
     resultsFor: (q) => `Resultados para «${q}»`,
     filters: "Filtros",
@@ -203,6 +208,11 @@ const translations = {
     showing: "Showing",
     quickTitle: "Ready in 30 minutes or less",
     quickShort: "Quick recipes",
+    seasonTitle: "Recipes for the season",
+    seasonHeading: (name) => `Recipes for the season · ${name}`,
+    seasonPick: "Pick the season",
+    seasonNow: "now",
+    seasonNote: "Typical dishes for each time of year in Puerto Rico. The current one follows today's date.",
     results: "Results",
     resultsFor: (q) => `Results for “${q}”`,
     filters: "Filters",
@@ -1520,6 +1530,10 @@ let searchQuery = "";
 let selectedNavCategory = null; // una categoría elegida: sólo se ve ésa (clic de nuevo = todas)
 let onlyFavorites = false;
 let onlyQuick = false;
+/* Pestaña "Recetas de la época" (v4.63): la época elegida (navidad, cuaresma, verano, gracias, lluvia) o null.
+   Qué recetas son de cada época lo dicen SEASONS/seasonsOf() de js/plans.js, con las correcciones del
+   administrador (#/admin → Recetas, Firestore recipeMeta). */
+let selectedSeason = null;
 let favorites = new Set(parseJSON(readStore(STORE.favs), []).map(canonicalId));
 let current = null;        // receta en detalle
 let currentServings = 0;
@@ -1679,7 +1693,7 @@ function emptyHTML() {
 /* ------------------------------------------------------------ filtros ---- */
 
 function hasFilters() {
-  return Boolean(searchQuery || selectedNavCategory || onlyFavorites || onlyQuick || (typeof advActive === "function" && advActive()));
+  return Boolean(searchQuery || selectedNavCategory || onlyFavorites || onlyQuick || selectedSeason || (typeof advActive === "function" && advActive()));
 }
 
 /* Búsqueda inteligente (js/search.js): se calcula una vez por texto e idioma. */
@@ -1701,6 +1715,7 @@ function matches(r) {
   if (selectedNavCategory && r.category !== selectedNavCategory) return false;
   if (onlyFavorites && !favorites.has(r.id)) return false;
   if (onlyQuick && !isQuick(r)) return false;
+  if (selectedSeason && !inSeasonOf(r, selectedSeason)) return false;
   const s = currentSearch();
   if (s && !s.scores.has(r.id)) return false;
   if (searchQuery && !s) return false; // sólo palabras vacías ("receta", "mañana"): nada, no todo el recetario
@@ -1749,9 +1764,63 @@ function quickTileHTML() {
       </span>
     </button>`;
 }
+/* ── Recetas de la época (v4.63) ── */
+const seasonReady = () => typeof inSeasonOf === "function" && typeof SEASON_KEYS !== "undefined";
+/* La época de hoy (autoSeason de js/plans.js); en las semanas que no son de ninguna ("todo"), la próxima. */
+function currentEpoch(d = new Date()) {
+  if (typeof autoSeason !== "function") return "navidad";
+  const day = new Date(d);
+  for (let i = 0; i < 366; i++) {
+    const s = autoSeason(day);
+    if (s !== "todo") return s;
+    day.setDate(day.getDate() + 1);
+  }
+  return "navidad";
+}
+const epochName = (k) => (typeof PLAN_T !== "undefined" && PLAN_T[currentLang] && PLAN_T[currentLang].seasons[k]) || k;
+const seasonCount = (k) => recipes.filter((r) => inSeasonOf(r, k)).length;
+/* Orden de las épocas en la barra: la de ahora primero y luego las que vienen en el año. */
+function seasonOrder() {
+  const now = currentEpoch();
+  const i = SEASON_YEAR.indexOf(now);
+  return i < 0 ? SEASON_YEAR : [...SEASON_YEAR.slice(i), ...SEASON_YEAR.slice(0, i)];
+}
+const SEASON_YEAR = ["cuaresma", "verano", "lluvia", "gracias", "navidad"];
+function seasonTileHTML() {
+  if (!seasonReady()) return "";
+  const tr = t();
+  const k = selectedSeason || currentEpoch();
+  const count = seasonCount(k);
+  return `<button type="button" class="cat-tile cat-tile-season" data-season-tab="1" aria-pressed="${Boolean(selectedSeason)}" data-active="${tr.showing}">
+      <span class="cover" style="--tone:#D8EBCF;--tone-2:#5E9A4B;--cx:85%;--cy:90%;--cr:30%"><span class="cover-emoji cover-season" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span></span>
+      <span class="cat-tile-body">
+        <span class="cat-tile-name">${esc(tr.seasonTitle)}</span>
+        <span class="cat-tile-count">${esc(epochName(k))} · ${count} ${count === 1 ? tr.recipeOne : tr.recipeCount}</span>
+      </span>
+    </button>`;
+}
+/* La barra de épocas de los resultados: una pastilla por época con su número; la de ahora dice "ahora". */
+function renderSeasonBar() {
+  const bar = $("season-bar"), note = $("season-note");
+  if (!bar) return;
+  const on = Boolean(selectedSeason) && seasonReady();
+  bar.hidden = !on; note.hidden = !on;
+  if (!on) { bar.innerHTML = ""; return; }
+  const tr = t(), now = currentEpoch();
+  bar.setAttribute("aria-label", tr.seasonPick);
+  bar.innerHTML = seasonOrder().map((k) => `<button type="button" class="chip" data-season="${k}" aria-pressed="${k === selectedSeason}">${esc(epochName(k))}${k === now ? ` <span class="season-now">· ${esc(tr.seasonNow)}</span>` : ""} <span class="season-count">${seasonCount(k)}</span></button>`).join("");
+  note.textContent = tr.seasonNote;
+}
+function setSeason(k) {
+  selectedSeason = k;
+  if (k) { selectedNavCategory = null; onlyQuick = false; }
+  renderNavPills();
+  renderCategories();
+}
+
 function renderNavPills() {
   const tr = t();
-  $("nav-pills").innerHTML = quickTileHTML() + categoryOrder.map((cat) => {
+  $("nav-pills").innerHTML = quickTileHTML() + seasonTileHTML() + categoryOrder.map((cat) => {
     const count = recipes.filter((r) => r.category === cat).length;
     const active = selectedNavCategory === cat;
     return `<button type="button" class="cat-tile" data-category="${cat}" aria-pressed="${active}" data-active="${tr.showing}">
@@ -1776,6 +1845,7 @@ function renderCategories() {
   $("filter-quick").setAttribute("aria-pressed", String(onlyQuick));
   $("filter-fav").setAttribute("aria-pressed", String(onlyFavorites));
   $("nav-favorites").setAttribute("aria-pressed", String(onlyFavorites));
+  renderSeasonBar();
 
   // Sin búsqueda ni filtros no hay listado: la sección de resultados sólo
   // aparece al buscar, elegir una categoría, ver favoritas o las rápidas.
@@ -1792,6 +1862,7 @@ function renderCategories() {
   let heading = tr.results;
   if (searchQuery) heading = tr.resultsFor(searchQuery);
   else if (selectedNavCategory) heading = tr.categories[selectedNavCategory];
+  else if (selectedSeason) heading = tr.seasonHeading(epochName(selectedSeason));
   else if (onlyQuick && !onlyFavorites) heading = tr.quickTitle;
   $("results-heading").textContent = heading;
   // El conteo sale con cualquier combinación de filtros, con lo que un filtro deja fuera (revisión 2, N8).
@@ -1804,7 +1875,7 @@ function renderCategories() {
 
   // Al buscar se dibujan las tarjetas por tandas (RESULT_PAGE): dibujar cientos
   // en cada letra era lo lento en el celular. "Ver más" añade la siguiente tanda.
-  const viewKey = `${searchQuery}|${selectedNavCategory}|${onlyFavorites}|${onlyQuick}|${currentLang}|${typeof advKey === "function" ? advKey() : ""}`;
+  const viewKey = `${searchQuery}|${selectedNavCategory}|${onlyFavorites}|${onlyQuick}|${selectedSeason}|${currentLang}|${typeof advKey === "function" ? advKey() : ""}`;
   if (viewKey !== resultView.key) resultView = { key: viewKey, limit: RESULT_PAGE };
   const paged = Boolean(currentSearch()) || haveSorting();
   const limit = paged ? resultView.limit : Infinity;
@@ -2266,6 +2337,7 @@ function showHome(anchor) {
 /* Ir a los resultados de una categoría (insignia de la receta y "Combina mejor con"). */
 function goToCategory(cat) {
   selectedNavCategory = cat;
+  selectedSeason = null;
   searchQuery = ""; $("search-input").value = ""; $("search-clear").hidden = true;
   renderNavPills(); renderCategories();
   explicitNav = true;
@@ -2413,6 +2485,7 @@ function clearFilters() {
   selectedNavCategory = null;
   onlyFavorites = false;
   onlyQuick = false;
+  selectedSeason = null;
   if (typeof clearAdvFilters === "function") clearAdvFilters();
   $("search-input").value = "";
   $("search-clear").hidden = true;
@@ -2498,9 +2571,17 @@ function setupEventListeners() {
     const tile = e.target.closest(".cat-tile");
     if (!tile) return;
     // La pestaña de las rápidas: se enciende o se apaga, y quita la categoría elegida (una pestaña a la vez).
+    // La pestaña de la época (v4.63): se abre en la época de ahora y se cierra al pulsarla otra vez.
+    if (tile.dataset.seasonTab) {
+      setSeason(selectedSeason ? null : currentEpoch());
+      const st = document.querySelector(".cat-tile-season");
+      if (st) st.focus({ preventScroll: true });
+      if (selectedSeason) scrollToResults();
+      return;
+    }
     if (tile.dataset.quick) {
       onlyQuick = !onlyQuick;
-      if (onlyQuick) selectedNavCategory = null;
+      if (onlyQuick) { selectedNavCategory = null; selectedSeason = null; }
       renderNavPills();
       renderCategories();
       const q = document.querySelector(".cat-tile-quick");
@@ -2510,7 +2591,7 @@ function setupEventListeners() {
     }
     const cat = tile.dataset.category;
     selectedNavCategory = selectedNavCategory === cat ? null : cat;
-    if (selectedNavCategory) onlyQuick = false;
+    if (selectedNavCategory) { onlyQuick = false; selectedSeason = null; }
     renderNavPills();
     renderCategories();
     const again = document.querySelector(`.cat-tile[data-category="${cat}"]`);
@@ -2532,6 +2613,13 @@ function setupEventListeners() {
       renderCategories();
       const links = document.querySelectorAll("#categories-container .card-link");
       if (links[first]) links[first].focus({ preventScroll: true });
+      return;
+    }
+    const seasonChip = e.target.closest("[data-season]");
+    if (seasonChip) {
+      setSeason(seasonChip.dataset.season);
+      const again = document.querySelector(`[data-season="${seasonChip.dataset.season}"]`);
+      if (again) again.focus({ preventScroll: true });
       return;
     }
     const pair = e.target.closest("[data-pair-cat]");
@@ -2634,10 +2722,12 @@ function applyUrlParams() {
   const q = (qs.get("q") || "").trim().slice(0, 80);
   const cat = qs.get("cat");
   if (cat && categoryOrder.includes(cat)) selectedNavCategory = cat;
+  const epoca = qs.get("epoca");
+  if (epoca && seasonReady() && SEASON_KEYS.includes(epoca) && !cat) selectedSeason = epoca;
   if (q) { searchQuery = q; $("search-input").value = q; $("search-clear").hidden = false; selectedNavCategory = null; }
   const m = location.pathname.match(/^\/receta\/([^/]+?)(?:\.html)?$/);
   if (m && !location.hash) history.replaceState(null, "", `/#/receta/${m[1]}`);
-  if (q || cat) { renderNavPills(); renderCategories(); if (!location.hash) history.replaceState(null, "", `${location.pathname}${location.search}#recetas`); }
+  if (q || cat || selectedSeason) { renderNavPills(); renderCategories(); if (!location.hash) history.replaceState(null, "", `${location.pathname}${location.search}#recetas`); }
 }
 
 function init() {

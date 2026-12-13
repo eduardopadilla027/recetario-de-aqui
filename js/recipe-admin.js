@@ -99,6 +99,8 @@ async function loadRecipeSeasons() {
     RECIPE_SEASONS = map;
     if (!$("view-plans").hidden) renderPlanOutput();
     if (!$("view-admin").hidden) renderRecipeAdminList();
+    renderNavPills(); // la pestaña "Recetas de la época" cuenta con las correcciones (v4.63)
+    if (selectedSeason) renderCategories();
   } catch (err) {
     // Sin las reglas nuevas publicadas: se usan las automáticas.
     console.warn("Temporadas de recetas:", (err && (err.code || err.message)) || err);
