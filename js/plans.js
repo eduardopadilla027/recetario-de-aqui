@@ -422,7 +422,7 @@ const kidsOk = (r) => typeof sKidSafe !== "function" || sKidSafe(r);
 
 /* ── Épocas: platos típicos por nombre (y categoría) ── */
 const SEASONS = {
-  navidad: (r, nm) => /coquito|pastel(es|on)? de|pasteles|pernil|lechon|gandul|tembleque|arroz con dulce|ponche|majarete|morcilla|pitorro|turron|guineito|cazuela|mazamorra|flan|budin|bienmesabe|polvo de amor|besito|mantecadito|polvoron|jamon glaseado|ensalada de papa|ensalada de coditos/.test(nm),
+  navidad: (r, nm) => /coquito|pastel(es|on)? de|pasteles|pernil|lechon|gandul|tembleque|arroz con dulce|ponche|majarete|morcilla|pitorro|turron|guineito|cazuela|mazamorra|flan|budin|bienmesabe|polvo de amor|besito|mantecadito|polvoron|jamon glaseado|ensalada de papa|ensalada de coditos|leren|guanime/.test(nm), // lerenes y guanimes: v4.64.1
   // Cuaresma: pescado, mariscos y granos, pero nunca un plato con carne en el nombre (v4.63).
   cuaresma: (r, nm) => !["carnes", "aves"].includes(r.category) && !CUARESMA_MEAT_RX.test(nm) && (r.category === "pescados" || /bacalao|serenata|gazpacho|atun|sardina|camaron|pescado|chillo|mero|pulpo|carrucho|juey|habichuela|garbanzo|lenteja|tortilla espanola|majarete|arroz con dulce/.test(nm)),
   verano: (r, nm) => ["ensaladas", "jugos"].includes(r.category) || /ceviche|parrilla|carbon|pincho|limber|piragua|helado|frio|fria|coco|mango|parcha|pina|playa|alcapurria|bacalaito|empanadilla|pastelillo|tostones|sandia|yogur|paleta|gazpacho/.test(nm),

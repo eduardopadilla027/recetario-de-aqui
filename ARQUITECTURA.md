@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.64.0 · **Versión de la app:** 4.64.0 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,438 en 24 categorías
+> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.64.1 · **Versión de la app:** 4.64.1 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,438 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -997,8 +997,10 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
 - **Reglas afinadas (v4.63):** Acción de Gracias ya no cuenta cualquier "relleno" (huevos, tostones, sorullitos,
   panqueques…) ni cualquier pie: sí pavo, pollo, lomo y gallinitas rellenos, mofongos rellenos y pies de calabaza, batata,
   manzana o pacana (116 → 92). Cuaresma ya no toma platos de carnes o aves ni con carne en el nombre
-  (`CUARESMA_MEAT_RX`: patitas de cerdo, chorizo, cordero, pollo, salchichas…; "sin carne" sí cuenta) (229 → 221). Hoy
-  (v4.64): Navidad 141, Cuaresma 223, verano 383, lluvia 218, Acción de Gracias 93; 602 son de todo el año.
+  (`CUARESMA_MEAT_RX`: patitas de cerdo, chorizo, cordero, pollo, salchichas…; "sin carne" sí cuenta) (229 → 221).
+  **v4.64.1:** Navidad cuenta también los lerenes y los guanimes (`leren|guanime`), que las fuentes ponen en la mesa de
+  Navidad: Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano. Hoy (v4.64.1): Navidad 144, Cuaresma 223, verano
+  383, lluvia 218, Acción de Gracias 93; 599 son de todo el año.
 - **Enlace directo:** `?epoca=navidad` (o `cuaresma`, `verano`, `gracias`, `lluvia`) abre la pestaña en esa época
   (`applyUrlParams()`), para anuncios y para compartir.
 
@@ -1321,6 +1323,15 @@ añadido, lo descartado y por qué, y propuestas para las reglas de las épocas.
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-13 — v4.64.1 · Lerenes y guanimes, platos de Navidad
+- *Pedido:* aplicar la propuesta del agente (v4.64.0): que los lerenes y los guanimes cuenten como platos de Navidad.
+- **`js/plans.js`:** la regla `navidad` de `SEASONS` suma `leren|guanime` (§7.19). Pasan de "todo el año" a Navidad
+  Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano (Navidad 141 → 144; todo el año 602 → 599). Afecta a la
+  pestaña "Recetas de la época", a los planes y a la ficha interna; las correcciones del administrador siguen mandando.
+- Sin recetas nuevas: los conteos de §6 no cambian (1,438). La tortilla dulce de yuca y coco (Loíza) sigue en verano por
+  el "coco" del nombre; si no encaja, se corrige a mano en la ficha interna (§7.8).
+- *Verificado:* las tres recetas salen en Navidad con `autoSeasonsOf()`; `node tools/check-recipes.js`: 0 errores.
 
 ### 2026-12-13 — v4.64.0 · 10 platos tradicionales que faltaban (tanda del agente)
 - *Pedido:* una tanda de 10 a 15 platos puertorriqueños que aún no estuvieran, buscados por el agente de §11.1 con
