@@ -1,6 +1,6 @@
 # ARQUITECTURA — Recetarios de Aquí · Cocina Boricua
 
-> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.65.0 · **Versión de la app:** 4.65.0 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,447 en 24 categorías
+> **Última actualización:** 2026-12-13 · **Versión del documento:** 4.65.1 · **Versión de la app:** 4.65.1 (revisada el 13 de diciembre de 2026; es la misma que la del documento) · **Recetas:** 1,447 en 24 categorías
 >
 > Este archivo es la **fuente de verdad** del proyecto *cocine-a-gusto* (app "Recetarios de Aquí").
 > **Regla:** cada vez que Claude Code (o cualquier persona) cambie el proyecto, este documento se actualiza en el
@@ -999,8 +999,11 @@ dueño) y **por URL** en `https://recetariodeaqui.com/mcp` (`api/mcp.js`, v4.62)
   manzana o pacana (116 → 92). Cuaresma ya no toma platos de carnes o aves ni con carne en el nombre
   (`CUARESMA_MEAT_RX`: patitas de cerdo, chorizo, cordero, pollo, salchichas…; "sin carne" sí cuenta) (229 → 221).
   **v4.64.1:** Navidad cuenta también los lerenes y los guanimes (`leren|guanime`), que las fuentes ponen en la mesa de
-  Navidad: Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano. Hoy (v4.65.0): Navidad 145, Cuaresma 225, verano
-  383, lluvia 219, Acción de Gracias 93; 605 son de todo el año.
+  Navidad: Lerenes Hervidos, Guanimes de Maíz y Guanimes de Plátano.
+  **v4.65.1:** Navidad ya no cuenta los pastelones (`pastel(es)? de` en vez de `pastel(es|on)? de`): son de todo el
+  año, no de la mesa de Navidad; los pasteles y el pastel de guayaba siguen. Cuaresma cuenta el cetí (`\bceti\b`), así
+  que las Empanadas de Cetí (Arecibo), que son entremeses, entran. Hoy (v4.65.1): Navidad 135, Cuaresma 226, verano 383,
+  lluvia 219, Acción de Gracias 93; 611 son de todo el año.
 - **Enlace directo:** `?epoca=navidad` (o `cuaresma`, `verano`, `gracias`, `lluvia`) abre la pestaña en esa época
   (`applyUrlParams()`), para anuncios y para compartir.
 
@@ -1323,6 +1326,19 @@ añadido, lo descartado y por qué, y propuestas para las reglas de las épocas.
 entrada nueva) y, en el mismo commit, `APP_VERSION` y `APP_REVISED` (fecha AAAA-MM-DD) en `js/app.js`, `SW_VERSION` en
 `sw.js` y el texto inicial de `#footer-text` en `index.html`. Desde v4.30 la versión sólo sale en el pie: "… · Versión X ·
 Revisión: …" (EN "Version X · Revised …"); la fecha se escribe con `toLocaleDateString` (es-PR / en-US).
+
+### 2026-12-13 — v4.65.1 · Reglas de época: sin pastelones en Navidad, cetí en Cuaresma
+- *Pedido:* aplicar las propuestas del agente en la tanda 64 (v4.65.0) para las reglas de las épocas (§7.19).
+- **`js/plans.js`, regla `navidad`:** `pastel(es|on)? de` pasa a `pastel(es)? de`. Salen de Navidad los 10
+  pastelones que entraban sólo por el nombre: de pollo, plátano maduro, pana, yuca, berenjena, apio, carne en masa,
+  bacalao (sigue en Cuaresma), batata (sigue en Acción de Gracias) y el de amarillos con lentejas y tofu (sigue en
+  Cuaresma). Los pasteles (de masa, yuca, arroz, pollo, veganos) y el pastel de guayaba y queso siguen en Navidad.
+- **Regla `cuaresma`:** suma `\bceti\b`. Entran las Empanadas de Cetí (Arecibo); las Frituras de Cetí ya contaban
+  por ser de Pescados.
+- Navidad 145 → 135, Cuaresma 225 → 226, todo el año 605 → 611. Sin recetas nuevas: §6 no cambia (1,447). Las
+  correcciones del administrador (`RECIPE_SEASONS`) siguen mandando.
+- *Verificado:* comparación receta a receta de `autoSeasonsOf()` antes y después (sólo cambian esas 11);
+  `node tools/check-recipes.js`: 0 errores; pestaña "Recetas de la época" en el navegador.
 
 ### 2026-12-13 — v4.65.0 · 9 platos de pueblo y de antes que faltaban (segunda tanda del agente)
 - *Pedido:* otra tanda de 10 a 15 platos puertorriqueños que aún no estuvieran, buscados por el agente de §11.1 en otros
