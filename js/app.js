@@ -18,7 +18,7 @@ const CONTACT_EMAIL = "recetariodeaqui@gmail.com"; // pie de página y pantalla 
 // Versión de la app = "Versión del documento" de ARQUITECTURA.md, y la fecha de su última actualización.
 // Se cambian juntas en cada commit (§13); también el texto inicial de #footer-text en index.html. Desde v4.30 la
 // versión sólo sale en el pie (#site-author, en el inicio, es la frase de bienvenida).
-const APP_VERSION = "4.63.0";
+const APP_VERSION = "4.64.0";
 const APP_REVISED = "2026-12-13";
 /* El número de recetas sale de los datos (v4.30): el total exacto, el mismo que ve el administrador.
    Antes decía "Más de 1,000" redondeado hacia abajo, y quien contaba no lo podía comprobar. */
@@ -364,6 +364,8 @@ const dishIcons = [
   ["yuca", YUCA], ["yautia", YAUTIA], ["batata", "🍠"], ["panapen", "🍈"], ["pana", "🍈"], ["viandas", "svg:ic-viandas"], ["papa", "🥔"],
   ["maiz", "🌽"], ["sorullito", "🌽"], ["guanime", "🌽"], ["funche", "🌽"], ["majarete", "🍮"], ["arepa", "🫓"], ["casabe", "🫓"],
   ["mazamorra", "🌽"], ["domplines", "🫓"], ["yaniqueques", "🫓"], ["mofongo de yuca", YUCA], ["mofongo de batata", "🍠"], ["sopa borracha", "🍰"],
+  // v4.64 (tanda 63): lerenes, guanimes de plátano, rellenos de pana, relleno de mofongo, tortilla dulce de yuca y albondigón.
+  ["leren", "svg:ic-viandas"], ["guanimes de platano", VERDE], ["rellenos de pana", "🍈"], ["relleno de mofongo", VERDE], ["tortilla dulce", "🫓"], ["albondigon", ALBONDIGAS],
   // v4.43: el café frío iba en taza humeante y la croqueta de calabaza en 🥟 (empanadilla).
   ["cafe frio", "svg:ic-sin-cafe-frappe"], ["croquetas de calabaza", "svg:ic-ent-croqueta-papa"],
   ["ostiones", "🦪"], ["chicharrones de pescado", "🐟"], ["ceviche de camarones", "🦐"],
@@ -408,7 +410,7 @@ const meatIcons = {
     [/^pierna de cordero/, "svg:ic-corte-pierna-cordero"],
     [/^chuletitas de cordero/, "svg:ic-corte-chuletas-cordero"],
     [/^lomo de cerdo al horno/, "svg:ic-pernil"], // tanda 50
-    [/chuleta|churrasco|albondiga|longaniza|salchicha|morcilla|conejo|pincho|mofongo|^pasteles/, null],
+    [/chuleta|churrasco|albondig|longaniza|salchicha|morcilla|conejo|pincho|mofongo|^pasteles/, null],
     [/jamonilla/, "svg:ic-jamonilla"],
     [/napolitana/, "svg:ic-parmesana"],
     [/milanesa/, "svg:ic-empanado"],

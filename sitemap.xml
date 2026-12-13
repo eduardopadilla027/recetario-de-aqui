@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://recetariodeaqui.com/</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://recetariodeaqui.com/recetas</loc><lastmod>2026-10-25</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://recetariodeaqui.com/</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://recetariodeaqui.com/recetas</loc><lastmod>2026-12-13</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/te-hojas-naranjo</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/te-yerbabuena</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/te-manzanilla</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
@@ -253,6 +253,7 @@
   <url><loc>https://recetariodeaqui.com/receta/sopa-hueso-res</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/gazpacho-sandia</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/asopao-garbanzos-tofu</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/sopa-salchichon</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/carne-guisada</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/bistec-encebollado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pernil</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -337,6 +338,7 @@
   <url><loc>https://recetariodeaqui.com/receta/solomillo-plancha-mojo-batata</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/albondigas-res-avena-horno</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/carne-guisada-viandas-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/albondigon</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-fricase</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-asado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pollo-guisado</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -497,6 +499,7 @@
   <url><loc>https://recetariodeaqui.com/receta/bacalao-garbanzos-espinaca</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pescado-salsa-calabaza-recao</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/camarones-guisados-gandules-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/funche-guisado-bacalao</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/tortilla-espanola</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/revoltillo-bacalao</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/huevos-rellenos</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -586,6 +589,8 @@
   <url><loc>https://recetariodeaqui.com/receta/bunuelos-apio-queso</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/garbanzos-crujientes-adobo-limon</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/hummus-gandules-vegetales</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/rellenos-pana</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/empanadas-yuca-jueyes-loiza</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-salchichas</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-carne-molida</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/espaguetis-atun</loc><lastmod>2026-09-28</lastmod><priority>0.8</priority></url>
@@ -823,6 +828,7 @@
   <url><loc>https://recetariodeaqui.com/receta/mallorcas-integrales</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/mallorcas-dulce-leche</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/mallorcas-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/tortilla-dulce-yuca-loiza</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/sandwich-mezcla</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/medianoche</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/cubano</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -1177,6 +1183,9 @@
   <url><loc>https://recetariodeaqui.com/receta/repollo-guisado-garbanzos-calabaza</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/guineitos-bacalao-guisado</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/calabaza-habichuelas-tiernas-maiz</loc><lastmod>2026-10-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/lerenes-hervidos</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/guanimes-platano</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/relleno-mofongo-pavo</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/sofrito</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/mojo-isleno</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pique</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
@@ -1364,6 +1373,7 @@
   <url><loc>https://recetariodeaqui.com/receta/jugo-remolacha-zanahoria-china</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/limonada-hierbabuena</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/jugo-guayaba-parcha</loc><lastmod>2026-10-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://recetariodeaqui.com/receta/jugo-chironja</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/coquito</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/pina-colada</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>
   <url><loc>https://recetariodeaqui.com/receta/mojito-pr</loc><lastmod>2026-06-28</lastmod><priority>0.8</priority></url>

@@ -208,6 +208,8 @@ const NUTRI_FOODS = [
   F("papa", 77, 2, 17, 0.8, 2.2, 0.1, 0, 6, { u: 200, cup: 150 }),
   F("papitas|papitas de palito", 522, 6, 52, 1, 4, 34, 5, 400, { cup: 40 }),
   F("pana|panapen", 103, 1.1, 27, 11, 4.9, 0.2, 0, 2, { u: 1000, cup: 220 }),
+  // v4.64: lerén (Calathea allouia), vianda taína; no está en el USDA: estimado propio (almidón ~15 %, como otras raíces).
+  F("leren|lerenes", 70, 1.5, 16, 0.5, 1.5, 0.2, 0, 5, { u: 30, cup: 150 }),
   F("calabaza", 26, 1, 6.5, 2.8, 0.5, 0.1, 0.1, 1, { u: 800, cup: 180 }),
   F("maiz|maiz en grano", 86, 3.3, 19, 3.2, 2.7, 1.4, 0.2, 15, { cup: 154, can: 420, u: 150 }),
   F("cebolla", 40, 1.1, 9.3, 4.2, 1.7, 0.1, 0, 4, { u: 150, cup: 160 }),
@@ -322,6 +324,8 @@ const NUTRI_FOODS = [
   // Jugos y bebidas
   F("jugo de limon|jugo de limon verde", 25, 0.4, 8.4, 1.7, 0.4, 0.1, 0, 1, { cup: 244 }),
   F("jugo de naranja|jugo de china", 45, 0.7, 10.4, 8.4, 0.2, 0.2, 0, 1, { cup: 248 }),
+  // v4.64: chironja, cítrico de Puerto Rico (china × toronja); no está en el USDA: como el jugo de china, algo más dulce.
+  F("jugo de chironja", 46, 0.7, 10.8, 9, 0.2, 0.1, 0, 1, { cup: 248 }),
   F("naranja agria|jugo de naranja agria", 25, 0.5, 6, 3, 0.2, 0.1, 0, 1, { cup: 240 }),
   F("jugo de pina", 53, 0.4, 13, 10, 0.2, 0.1, 0, 2, { cup: 250 }),
   F("jugo de guayaba|nectar", 55, 0.1, 14, 13, 0.3, 0.1, 0, 5, { cup: 250 }),
@@ -394,7 +398,7 @@ const NUTRI_LOCAL_X = {
   quenepa: [0, 0, 15, 0.7, 250, 0], "cana de azucar": [0, 0, 10, 0.4, 40, 0], pajuil: [0, 0, 10, 0.3, 120, 0],
   jobo: [0, 0, 20, 0.9, 250, 0], pitahaya: [0, 0, 18, 0.7, 120, 0], caimito: [0, 0, 17, 0.3, 250, 0], cidra: [0, 0, 40, 0.3, 150, 0],
   malta: [0, 0, 10, 0.1, 40, 0], mabi: [0, 0, 5, 0.2, 30, 0], adobo: [0, 0, 200, 3, 300, 0], sazon: [0, 0, 200, 3, 300, 0],
-  "guineo verde": [0, 0, 5, 0.4, 360, 0], jaca: [0, 0, 24, 0.3, 300, 0], nutella: [0, 0, 100, 3.5, 400, 0]
+  "guineo verde": [0, 0, 5, 0.4, 360, 0], leren: [0, 0, 15, 0.6, 300, 0], "jugo de chironja": [0, 0, 10, 0.1, 190, 0], jaca: [0, 0, 24, 0.3, 300, 0], nutella: [0, 0, 100, 3.5, 400, 0]
 };
 /* Cómo se prepara antes de cocinar y qué le quita al valor del USDA. El bacalao del USDA es el seco y
    salado (7,027 mg de sodio por 100 g); en la cocina de aquí siempre se desala (se remoja y se hierve
@@ -427,11 +431,11 @@ const NUTRI_GROUPS = (() => {
   put("grain", 93, "arroz cocido"); put("grain", 30, "tortilla de harina|tortilla de maiz");
   put("grain", 28, "avena|quinoa|granola", true);
   put("veg", 125, "habichuelas tiernas|calabaza|maiz|cebolla|cebollin|pimiento|aji|ajo|tomate|sofrito|zanahoria|pepino|apio|brocoli|coliflor|chayote|berenjena|calabacin|alcachofa|remolacha|guingambo|jaca|petit pois");
-  put("veg", 150, "platano|platano maduro|guineo verde|yuca|yautia|name|batata|papa|pana|apio del pais|aguacate|harina de platano");
+  put("veg", 150, "platano|platano maduro|guineo verde|yuca|yautia|name|batata|papa|pana|leren|apio del pais|aguacate|harina de platano");
   put("veg", 60, "lechuga|espinaca|berro"); put("veg", 89, "repollo"); put("veg", 70, "champinon");
   put("veg", 245, "salsa de tomate|salsa marinara"); put("veg", 65, "pasta de tomate");
   put("fruit", 150, "guineo|pina|mango|papaya|guayaba|parcha|tamarindo|guanabana|quenepa|china|toronja|acerola|sandia|grosella|pajuil|jobo|pomarrosa|pitahaya|caimito|nispero|anon|melon|mamey|manzana|fresa|frambuesa|carambola|uva");
-  put("fruit", 240, "jugo de limon|jugo de naranja|naranja agria|jugo de pina|coco de agua|agua de coco"); put("fruit", 80, "pasa|ciruelas secas");
+  put("fruit", 240, "jugo de limon|jugo de naranja|jugo de chironja|naranja agria|jugo de pina|coco de agua|agua de coco"); put("fruit", 80, "pasa|ciruelas secas");
   put("fruit", 250, "coctel de frutas");
   put("dairy", 244, "leche"); put("dairy", 126, "leche evaporada"); put("dairy", 102, "leche condensada");
   put("dairy", 42, "queso|queso cheddar|queso suizo|queso mozzarella|queso de bola|queso blanco|queso de freir"); put("dairy", 30, "queso parmesano");
@@ -612,7 +616,7 @@ const EMPTY_TOTALS = () => ({ kcal: 0, p: 0, c: 0, s: 0, fib: 0, fat: 0, sat: 0,
 // vegNS: los vegetales que no son vianda (v4.48), para el "plato saludable" de los planes: el USDA cuenta las
 // viandas como vegetales (con almidón), pero la mitad del plato se refiere a los otros.
 const EMPTY_GROUPS = () => ({ veg: 0, vegNS: 0, fruit: 0, grain: 0, wgrain: 0, prot: 0, dairy: 0 });
-const NUTRI_STARCHY = new Set(["platano", "platano maduro", "guineo verde", "yuca", "yautia", "name", "batata", "papa", "pana", "apio del pais", "harina de platano"]);
+const NUTRI_STARCHY = new Set(["platano", "platano maduro", "guineo verde", "yuca", "yautia", "name", "batata", "papa", "pana", "leren", "apio del pais", "harina de platano"]);
 
 /* Viandas, vegetales, granos y pastas que se hierven y se escurren pierden en el agua parte de sus
  * minerales. Factores aproximados a la Tabla de factores de retención del USDA (Release 6, 2007)

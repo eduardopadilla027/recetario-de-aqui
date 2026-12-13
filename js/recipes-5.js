@@ -16649,5 +16649,156 @@ recipes.push(
       es: ["Cocine la parcha con el azúcar y la maicena a fuego bajo, moviendo, hasta que espese; enfríe. Bata el queso crema con el azúcar.", "Caliente el horno a 400 °F y corte cada lámina en 8 cuadrados.", "Haga un corte desde cada esquina hacia el centro, sin llegar, y doble una punta de cada lado hacia el centro, como un molinete.", "Ponga 1 cucharadita de queso en el centro y encima un poco de parcha; barnice con el huevo.", "Hornee 15 a 18 minutos, hasta que doren. Quedan como flores amarillas."],
       en: ["Cook the passion fruit with the sugar and cornstarch over low heat, stirring, until thick; cool. Beat the cream cheese with the sugar.", "Heat the oven to 400 °F and cut each sheet into 8 squares.", "Cut from each corner toward the center, without reaching it, and fold one point of each side to the center, like a pinwheel.", "Put 1 teaspoon of cheese in the center and a little passion fruit on top; brush with the egg.", "Bake 15 to 18 minutes, until golden. They look like yellow flowers."]
     }
+  },
+  // ---------- Tanda 63 (v4.64): platos tradicionales que faltaban (taínos, de Loíza, de Cuaresma, de Navidad y de Acción de Gracias) ----------
+  {
+    id: "lerenes-hervidos",
+    category: "vegetales",
+    name: { es: "Lerenes Hervidos", en: "Boiled Lerenes (Guinea Arrowroot)" },
+    active: 40, total: 40,
+    servings: 6,
+    ingredients: {
+      es: ["2 libras de lerenes", "10 tazas de agua", "1 cucharada de sal para el agua", "2 cucharadas de aceite de oliva (opcional)", "2 dientes de ajo, majados (opcional)"],
+      en: ["2 pounds lerenes (guinea arrowroot)", "10 cups water", "1 tablespoon salt for the water", "2 tablespoons olive oil (optional)", "2 garlic cloves, crushed (optional)"]
+    },
+    steps: {
+      es: ["Lave los lerenes con un cepillo bajo el agua de la pluma para quitarles toda la tierra; no los pele.", "Ponga a hervir el agua con la sal en una olla grande y eche los lerenes.", "Cocínelos a fuego medio de 25 a 30 minutos, hasta que un tenedor los atraviese con facilidad. Aun cocidos se quedan algo crujientes por dentro: así son.", "Escúrralos y, si quiere, rocíelos con el aceite de oliva mezclado con el ajo.", "Sírvalos calientes para picar: cada quien les quita la cascarita con los dedos. El lerén es una vianda de los taínos, difícil de encontrar en las plazas; se busca en los mercados agrícolas y es parte de la mesa de Navidad de muchas familias del campo."],
+      en: ["Scrub the lerenes with a brush under running water to remove all the soil; do not peel them.", "Bring the water and salt to a boil in a large pot and add the lerenes.", "Cook over medium heat for 25 to 30 minutes, until a fork goes through them easily. Even when cooked they stay a little crunchy inside: that is how they are.", "Drain them and, if you like, drizzle with the olive oil mixed with the garlic.", "Serve them hot as a snack: everyone peels off the thin skin with their fingers. Lerén is a Taíno root vegetable, hard to find in the markets; look for it at farmers' markets. It is part of the Christmas table of many country families."]
+    }
+  },
+  {
+    id: "funche-guisado-bacalao",
+    category: "pescados",
+    name: { es: "Funche Guisado con Bacalao y Tomate", en: "Savory Cornmeal Funche Stewed with Salt Cod and Tomato" },
+    active: 60, total: 60,
+    servings: 6,
+    ingredients: {
+      es: ["1 libra de bacalao sin espinas", "2 cucharadas de aceite de oliva", "1 cebolla, picada", "1 pimiento verde, picado", "3 dientes de ajo, picados", "3 cucharadas de sofrito", "2 tomates maduros, picados", "½ taza de salsa de tomate", "¼ taza de aceitunas rellenas, picadas (opcional)", "5 tazas de agua", "1½ tazas de harina de maíz amarilla", "1 taza de agua fría", "1 aguacate, en lascas (opcional)", "Sal al gusto"],
+      en: ["1 pound boneless salt cod", "2 tablespoons olive oil", "1 onion, chopped", "1 green bell pepper, chopped", "3 garlic cloves, chopped", "3 tablespoons sofrito", "2 ripe tomatoes, chopped", "½ cup tomato sauce", "¼ cup stuffed olives, chopped (optional)", "5 cups water", "1½ cups yellow cornmeal", "1 cup cold water", "1 avocado, sliced (optional)", "Salt to taste"]
+    },
+    steps: {
+      es: ["Ponga el bacalao en una olla con agua, hiérvalo 15 minutos y bote el agua; repita con agua limpia. Escúrralo, quítele la piel y las espinas que queden y desmenúcelo.", "En un caldero, caliente el aceite y sofría la cebolla, el pimiento, el ajo y el sofrito por 5 minutos. Añada los tomates y la salsa de tomate y cocine 5 minutos más.", "Eche el bacalao y las aceitunas, mezcle y añada las 5 tazas de agua. Deje que hierva.", "Mientras, disuelva la harina de maíz en la taza de agua fría hasta que no tenga grumos. Baje el fuego y viértala en hilo en el caldero, moviendo sin parar con una cuchara de palo.", "Cocine de 20 a 25 minutos a fuego bajo, moviendo a menudo, hasta que el funche espese y se despegue de los lados. Pruebe antes de echar sal: el bacalao ya trae.", "Sírvalo caliente en platos hondos, con lascas de aguacate si quiere. Es el funche de los jíbaros con el bacalao de la Cuaresma: un plato de Semana Santa en muchas casas del campo."],
+      en: ["Put the salt cod in a pot of water, boil it 15 minutes and discard the water; repeat with clean water. Drain it, remove the skin and any remaining bones, and flake it.", "In a caldero, heat the oil and sauté the onion, pepper, garlic and sofrito for 5 minutes. Add the tomatoes and tomato sauce and cook 5 more minutes.", "Add the cod and olives, stir, and pour in the 5 cups of water. Bring to a boil.", "Meanwhile, dissolve the cornmeal in the cup of cold water until there are no lumps. Lower the heat and pour it into the caldero in a thin stream, stirring constantly with a wooden spoon.", "Cook 20 to 25 minutes over low heat, stirring often, until the funche thickens and pulls away from the sides. Taste before adding salt: the cod is already salty.", "Serve hot in deep bowls, with avocado slices if you like. It is the jíbaros' funche with Lenten salt cod: a Holy Week dish in many country homes."]
+    }
+  },
+  {
+    id: "guanimes-platano",
+    category: "vegetales",
+    name: { es: "Guanimes de Plátano", en: "Green Plantain Guanimes" },
+    active: 75, total: 75,
+    servings: 6,
+    ingredients: {
+      es: ["4 plátanos verdes", "½ taza de leche de coco", "2 cucharadas de aceite de achiote", "1 cucharadita de sal", "Hojas de plátano para envolver", "12 tazas de agua", "1 cucharada de sal para el agua"],
+      en: ["4 green plantains", "½ cup coconut milk", "2 tablespoons annatto oil", "1 teaspoon salt", "Plantain leaves for wrapping", "12 cups water", "1 tablespoon salt for the water"]
+    },
+    steps: {
+      es: ["Pele los plátanos bajo agua con sal para que no se manchen y rállelos por el lado fino del guayo.", "Mezcle el plátano rallado con la leche de coco, el aceite de achiote y la sal hasta tener una masa suave que se pueda moldear.", "Pase las hojas de plátano por la llama para que se ablanden y córtelas en 12 pedazos de unas 10 pulgadas.", "Ponga 3 cucharadas de masa en cada hoja, forme un cilindro de unas 4 pulgadas, envuélvalo y doble las puntas. Amárrelos de dos en dos con cordel.", "Hierva el agua con la sal, eche los guanimes, tape y cocínelos a fuego medio por 40 minutos.", "Escúrralos, quíteles la hoja y sírvalos calientes con bacalao guisado. Los guanimes vienen de los taínos y son anteriores a los pasteles; estos son los de vianda, primos de los de maíz."],
+      en: ["Peel the plantains under salted water so they don't stain and grate them on the fine side of the grater.", "Mix the grated plantain with the coconut milk, annatto oil and salt until you have a soft dough that can be shaped.", "Pass the plantain leaves over a flame to soften them and cut them into 12 pieces about 10 inches.", "Put 3 tablespoons of dough on each leaf, shape it into a log about 4 inches long, wrap it and fold the ends. Tie them in pairs with string.", "Bring the water and salt to a boil, add the guanimes, cover and cook over medium heat for 40 minutes.", "Drain them, remove the leaf and serve hot with stewed salt cod. Guanimes come from the Taíno and are older than pasteles; these are the plantain ones, cousins of the cornmeal kind."]
+    }
+  },
+  {
+    id: "albondigon",
+    category: "carnes",
+    name: { es: "Albondigón (Butifarrón) Relleno de Huevo", en: "Albondigón: Puerto Rican Meatloaf Stuffed with Eggs" },
+    active: 100, total: 100,
+    servings: 8,
+    ingredients: {
+      es: ["1 taza de pan rallado", "½ taza de leche", "2 libras de carne molida de res", "½ libra de jamón, picado bien fino", "2 huevos", "¼ taza de sofrito", "2 dientes de ajo, majados", "1 cucharadita de orégano seco", "1 cucharadita de sal", "¼ cucharadita de pimienta", "1 cucharada de salsa inglesa", "4 huevos duros, pelados", "1 lata de 8 onzas de salsa de tomate", "½ taza de agua", "¼ taza de aceitunas rellenas"],
+      en: ["1 cup breadcrumbs", "½ cup milk", "2 pounds ground beef", "½ pound ham, very finely chopped", "2 eggs", "¼ cup sofrito", "2 garlic cloves, crushed", "1 teaspoon dried oregano", "1 teaspoon salt", "¼ teaspoon pepper", "1 tablespoon Worcestershire sauce", "4 hard-boiled eggs, peeled", "1 can (8 oz) tomato sauce", "½ cup water", "¼ cup stuffed olives"]
+    },
+    steps: {
+      es: ["Caliente el horno a 350 °F. En un envase grande, remoje el pan rallado en la leche por 5 minutos.", "Añada la carne, el jamón, los 2 huevos, el sofrito, el ajo, el orégano, la sal, la pimienta y la salsa inglesa. Mezcle con las manos sin apretar de más, para que no quede duro.", "Ponga la mitad de la mezcla en un molde de pan de 9 × 5 pulgadas, haga un canal a lo largo y acomode los huevos duros en fila. Cúbralos con el resto de la carne y selle bien los bordes.", "Mezcle la salsa de tomate con el agua y las aceitunas y viértala por encima.", "Hornee alrededor de 1 hora y 15 minutos, bañándolo con la salsa cada 20 minutos, hasta que el centro llegue a 160 °F.", "Déjelo reposar 10 minutos antes de cortarlo en ruedas gruesas: cada una lleva su pedazo de huevo. Sírvalo con arroz blanco y la salsa del molde. En los libros de cocina criolla también se le llama butifarrón."],
+      en: ["Heat the oven to 350 °F. In a large bowl, soak the breadcrumbs in the milk for 5 minutes.", "Add the beef, ham, the 2 eggs, sofrito, garlic, oregano, salt, pepper and Worcestershire sauce. Mix with your hands without squeezing too much, so it doesn't turn out tough.", "Put half the mixture in a 9 × 5 inch loaf pan, make a channel down the middle and line up the hard-boiled eggs. Cover them with the rest of the meat and seal the edges well.", "Mix the tomato sauce with the water and olives and pour it over the top.", "Bake about 1 hour and 15 minutes, basting with the sauce every 20 minutes, until the center reaches 160 °F.", "Let it rest 10 minutes before cutting into thick slices: each one has its piece of egg. Serve with white rice and the pan sauce. Criollo cookbooks also call it butifarrón."]
+    }
+  },
+  {
+    id: "rellenos-pana",
+    category: "entremeses",
+    name: { es: "Rellenos de Pana", en: "Breadfruit Stuffed Fritters (Rellenos de Pana)" },
+    active: 80, total: 80,
+    servings: 12,
+    ingredients: {
+      es: ["3 libras de pana verde", "1 cucharada de sal para el agua", "2 cucharadas de mantequilla", "1 huevo", "1 libra de carne molida", "3 cucharadas de sofrito", "¼ taza de salsa de tomate", "¼ taza de aceitunas rellenas, picadas", "½ cucharadita de sal", "½ taza de harina de trigo para enharinar", "Aceite vegetal para freír"],
+      en: ["3 pounds green breadfruit", "1 tablespoon salt for the water", "2 tablespoons butter", "1 egg", "1 pound ground beef", "3 tablespoons sofrito", "¼ cup tomato sauce", "¼ cup stuffed olives, chopped", "½ teaspoon salt", "½ cup all-purpose flour for dredging", "Vegetable oil for frying"]
+    },
+    steps: {
+      es: ["Pele la pana, quítele el corazón y córtela en pedazos. Hiérvala en agua con sal de 25 a 30 minutos, hasta que esté bien blanda.", "Escúrrala y májela caliente con la mantequilla hasta tener un puré liso. Cuando esté tibio, añada el huevo y mezcle. Déjelo enfriar.", "Para el relleno, sofría la carne con el sofrito, la salsa de tomate, las aceitunas y la sal hasta que se seque el líquido. Déjelo enfriar.", "Tome ¼ taza de puré, aplánelo en la mano, ponga 1 cucharada de relleno en el centro y cierre formando una bola. Repita hasta terminar y páselas por la harina.", "Fríalas en aceite a 350 °F de 3 a 4 minutos, hasta que doren por todos lados. Escúrralas en papel toalla.", "Sírvalas calientes. Son las primas de los rellenos de papa en los kioscos y cuchifritos: la pana les da una masa más firme y un sabor un poco dulce."],
+      en: ["Peel the breadfruit, remove the core and cut it into pieces. Boil in salted water for 25 to 30 minutes, until very soft.", "Drain and mash it while hot with the butter into a smooth purée. When it is warm, add the egg and mix. Let it cool.", "For the filling, sauté the beef with the sofrito, tomato sauce, olives and salt until the liquid dries up. Let it cool.", "Take ¼ cup of purée, flatten it in your hand, put 1 tablespoon of filling in the center and close it into a ball. Repeat until done and roll them in the flour.", "Fry in 350 °F oil for 3 to 4 minutes, until golden all over. Drain on paper towels.", "Serve hot. They are cousins of the potato rellenos at kiosks and cuchifrito stands: breadfruit gives them a firmer dough and a slightly sweet flavor."]
+    }
+  },
+  {
+    id: "relleno-mofongo-pavo",
+    category: "vegetales",
+    name: { es: "Relleno de Mofongo para el Pavo o el Pavochón", en: "Mofongo Stuffing for Turkey or Pavochón" },
+    active: 60, total: 60,
+    servings: 10,
+    ingredients: {
+      es: ["6 plátanos verdes", "Aceite vegetal para freír", "8 dientes de ajo, majados", "¼ taza de aceite de oliva", "3 cucharadas de sofrito", "1 taza de chicharrón de cerdo, triturado", "1½ tazas de caldo de pollo caliente", "2 cucharadas de mantequilla", "Sal al gusto"],
+      en: ["6 green plantains", "Vegetable oil for frying", "8 garlic cloves, crushed", "¼ cup olive oil", "3 tablespoons sofrito", "1 cup pork cracklings (chicharrón), crushed", "1½ cups hot chicken broth", "2 tablespoons butter", "Salt to taste"]
+    },
+    steps: {
+      es: ["Pele los plátanos y córtelos en ruedas de 1 pulgada. Fríalos en aceite a 325 °F de 6 a 8 minutos, hasta que estén blandos y apenas dorados. Escúrralos.", "En un sartén, caliente el aceite de oliva y sofría el ajo y el sofrito por 2 minutos, sin que el ajo se queme.", "Maje los plátanos en el pilón por tandas con el sofrito de ajo y el chicharrón, añadiendo el caldo poco a poco. Debe quedar más húmedo que el mofongo de comer, porque en el horno se seca. Pruebe y ajuste la sal.", "Rellene el pavo o el pavochón justo antes de hornearlo, sin apretar el relleno. El centro del relleno tiene que llegar a 165 °F, igual que el ave.", "Si sobra, póngalo en un molde engrasado con la mantequilla, tápelo con papel de aluminio y hornéelo 25 minutos a 350 °F.", "En Acción de Gracias muchas casas boricuas rellenan el pavo o el pavochón con mofongo en vez del relleno de pan."],
+      en: ["Peel the plantains and cut them into 1-inch rounds. Fry in 325 °F oil for 6 to 8 minutes, until soft and barely golden. Drain them.", "In a skillet, heat the olive oil and sauté the garlic and sofrito for 2 minutes, without burning the garlic.", "Mash the plantains in the pilón in batches with the garlic sofrito and the cracklings, adding the broth little by little. It should be moister than mofongo for eating, because it dries out in the oven. Taste and adjust the salt.", "Stuff the turkey or pavochón right before roasting, without packing the stuffing. The center of the stuffing must reach 165 °F, like the bird.", "If there is extra, put it in a dish greased with the butter, cover with foil and bake 25 minutes at 350 °F.", "At Thanksgiving many Puerto Rican homes stuff the turkey or pavochón with mofongo instead of bread stuffing."]
+    }
+  },
+  {
+    id: "sopa-salchichon",
+    category: "sopas",
+    name: { es: "Sopa de Salchichón con Papas y Fideos", en: "Salchichón (Salami) Soup with Potatoes and Noodles" },
+    active: 45, total: 45,
+    servings: 6,
+    ingredients: {
+      es: ["2 cucharadas de aceite de oliva", "½ libra de salchichón, en cubitos", "¼ taza de sofrito", "1 sobre de sazón", "½ taza de salsa de tomate", "8 tazas de agua", "3 papas, en cubos", "1 zanahoria, en ruedas", "1 taza de fideos finos", "¼ taza de cilantro, picado", "1 limón verde, en cuartos (opcional)", "Sal al gusto"],
+      en: ["2 tablespoons olive oil", "½ pound salchichón (Puerto Rican salami), diced", "¼ cup sofrito", "1 packet sazón", "½ cup tomato sauce", "8 cups water", "3 potatoes, cubed", "1 carrot, sliced", "1 cup thin noodles", "¼ cup cilantro, chopped", "1 lime, quartered (optional)", "Salt to taste"]
+    },
+    steps: {
+      es: ["En una olla, caliente el aceite y dore el salchichón de 4 a 5 minutos, hasta que suelte su grasa.", "Añada el sofrito y el sazón y cocine 2 minutos.", "Eche la salsa de tomate, el agua, las papas y la zanahoria. Cuando hierva, baje el fuego, tape y cocine 20 minutos.", "Añada los fideos y cocine de 8 a 10 minutos, hasta que estén blandos.", "Pruebe antes de echar sal: el salchichón ya es salado. Apague, añada el cilantro y sirva con un cuarto de limón si quiere. Es la sopa de la despensa boricua para los días de lluvia."],
+      en: ["In a pot, heat the oil and brown the salchichón for 4 to 5 minutes, until it releases its fat.", "Add the sofrito and sazón and cook 2 minutes.", "Add the tomato sauce, water, potatoes and carrot. When it boils, lower the heat, cover and cook 20 minutes.", "Add the noodles and cook 8 to 10 minutes, until tender.", "Taste before adding salt: salchichón is already salty. Turn off the heat, add the cilantro and serve with a lime wedge if you like. It is the Puerto Rican pantry soup for rainy days."]
+    }
+  },
+  {
+    id: "tortilla-dulce-yuca-loiza",
+    category: "panes",
+    name: { es: "Tortilla Dulce de Yuca y Coco (Loíza)", en: "Sweet Cassava and Coconut Tortilla (Loíza)" },
+    active: 70, total: 70,
+    servings: 8,
+    ingredients: {
+      es: ["2 libras de yuca, pelada y rallada fina", "1 taza de leche de coco", "½ taza de azúcar", "2 cucharadas de mantequilla derretida", "1 cucharadita de vainilla", "1 cucharadita de canela en polvo", "¼ cucharadita de sal", "Hojas de plátano para cocinar"],
+      en: ["2 pounds cassava (yuca), peeled and finely grated", "1 cup coconut milk", "½ cup sugar", "2 tablespoons melted butter", "1 teaspoon vanilla", "1 teaspoon ground cinnamon", "¼ teaspoon salt", "Plantain leaves for cooking"]
+    },
+    steps: {
+      es: ["Ponga la yuca rallada en un paño limpio y exprímala bien hasta sacarle todo el líquido: queda la yuca seca.", "Desmorónela en un envase y mézclela con la leche de coco, el azúcar, la mantequilla, la vainilla, la canela y la sal hasta tener una masa espesa y húmeda.", "Caliente a fuego medio bajo una plancha o un sartén de hierro grande. Pase dos pedazos de hoja de plátano por la llama y ponga uno sobre la plancha.", "Extienda la masa sobre la hoja en un círculo de ½ pulgada de grueso y cúbrala con la otra hoja.", "Cocínela de 15 a 20 minutos por lado, volteándola con la ayuda de un plato, hasta que esté firme, cocida por dentro y tostadita por fuera.", "Córtela en triángulos y sírvala tibia con café. En Loíza se hace en el burén, la plancha que se calienta con leña, sobre la hoja y sin freír: yuca y coco, la base de la cocina afroindígena del pueblo. En casa, el sartén de hierro hace la vez."],
+      en: ["Put the grated cassava in a clean cloth and squeeze it well until all the liquid is out: what remains is the dry cassava.", "Crumble it into a bowl and mix with the coconut milk, sugar, butter, vanilla, cinnamon and salt until you have a thick, moist dough.", "Heat a griddle or a large cast-iron skillet over medium-low heat. Pass two pieces of plantain leaf over a flame and put one on the griddle.", "Spread the dough on the leaf in a circle ½ inch thick and cover it with the other leaf.", "Cook 15 to 20 minutes per side, flipping it with the help of a plate, until firm, cooked inside and toasty outside.", "Cut into wedges and serve warm with coffee. In Loíza it is made on the burén, the griddle heated with firewood, on the leaf and without frying: cassava and coconut, the base of the town's Afro-Indigenous cooking. At home, a cast-iron skillet does the job."]
+    }
+  },
+  {
+    id: "empanadas-yuca-jueyes-loiza",
+    category: "entremeses",
+    name: { es: "Empanadas de Yuca con Jueyes al Burén (Loíza)", en: "Griddle-Cooked Cassava Turnovers with Land Crab (Loíza)" },
+    active: 90, total: 90,
+    servings: 8,
+    ingredients: {
+      es: ["2½ libras de yuca, pelada y rallada fina", "3 cucharadas de aceite de achiote", "1 cucharadita de sal", "2 cucharadas de aceite de oliva", "3 cucharadas de sofrito", "1 pimiento rojo, picado fino", "1 libra de carne de juey cocida y limpia", "2 cucharadas de salsa de tomate", "Hojas de plátano para envolver", "Sal al gusto"],
+      en: ["2½ pounds cassava (yuca), peeled and finely grated", "3 tablespoons annatto oil", "1 teaspoon salt", "2 tablespoons olive oil", "3 tablespoons sofrito", "1 red bell pepper, finely chopped", "1 pound cooked, cleaned land crab meat", "2 tablespoons tomato sauce", "Plantain leaves for wrapping", "Salt to taste"]
+    },
+    steps: {
+      es: ["Exprima la yuca rallada en un paño limpio hasta sacarle todo el líquido. Mézclela con 2 cucharadas del aceite de achiote y la sal: la masa queda amarilla.", "Para el relleno, caliente el aceite de oliva y sofría el sofrito y el pimiento por 3 minutos. Añada el juey y la salsa de tomate, cocine 5 minutos, pruebe la sal y deje enfriar.", "Pase las hojas de plátano por la llama, córtelas en 8 cuadros de unas 10 pulgadas y úntelas con el resto del aceite de achiote.", "Extienda ⅓ taza de masa en un círculo fino sobre cada hoja, ponga 2 cucharadas de relleno en una mitad y doble la hoja para cerrar la empanada. Apriete los bordes por encima de la hoja y doble la hoja como un sobre.", "Cocínelas en una plancha o sartén de hierro a fuego medio, sin aceite, de 12 a 15 minutos por lado, hasta que la hoja se tueste y la masa esté firme y cocida por completo.", "Sírvalas en su hoja, calientes. En Loíza las empanadas de juey se hacen así, en el burén y sin freír, con la masa de yuca que es la base de la cocina del pueblo."],
+      en: ["Squeeze the grated cassava in a clean cloth until all the liquid is out. Mix it with 2 tablespoons of the annatto oil and the salt: the dough turns yellow.", "For the filling, heat the olive oil and sauté the sofrito and pepper for 3 minutes. Add the crab and tomato sauce, cook 5 minutes, taste for salt and let cool.", "Pass the plantain leaves over a flame, cut them into 8 squares about 10 inches, and brush them with the rest of the annatto oil.", "Spread ⅓ cup of dough in a thin circle on each leaf, put 2 tablespoons of filling on one half and fold the leaf to close the turnover. Press the edges through the leaf and fold the leaf like an envelope.", "Cook them on a griddle or cast-iron skillet over medium heat, without oil, 12 to 15 minutes per side, until the leaf toasts and the dough is firm and fully cooked.", "Serve hot in their leaf. In Loíza crab turnovers are made this way, on the burén and without frying, with the cassava dough that is the base of the town's cooking."]
+    }
+  },
+  {
+    id: "jugo-chironja",
+    category: "jugos",
+    name: { es: "Jugo de Chironja", en: "Chironja Juice" },
+    active: 10, total: 10,
+    servings: 4,
+    ingredients: {
+      es: ["3 tazas de jugo de chironja (de unas 6 chironjas)", "1 taza de agua fría (opcional)", "1 cucharada de azúcar (opcional)", "Hielo al gusto"],
+      en: ["3 cups chironja juice (from about 6 chironjas)", "1 cup cold water (optional)", "1 tablespoon sugar (optional)", "Ice to taste"]
+    },
+    steps: {
+      es: ["Lave las chironjas, córtelas por la mitad a lo ancho y exprímalas con un exprimidor de mano.", "Cuele el jugo si lo quiere sin pulpa ni semillas.", "Pruébelo antes de añadir el agua o el azúcar: la chironja es más dulce y menos ácida que la china, y no amarga como la toronja, así que casi nunca hace falta.", "Sírvalo enseguida con hielo.", "La chironja es un cítrico de Puerto Rico, un cruce natural de china y toronja que Carlos G. Moscoso, de la Universidad de Puerto Rico, describió en 1956 en las montañas de Utuado. También se come en gajos: la cáscara es gruesa pero se pela fácil."],
+      en: ["Wash the chironjas, cut them in half crosswise and squeeze them with a hand juicer.", "Strain the juice if you want it without pulp or seeds.", "Taste it before adding the water or sugar: chironja is sweeter and less acidic than orange, and not bitter like grapefruit, so it is rarely needed.", "Serve right away over ice.", "Chironja is a Puerto Rican citrus, a natural cross of orange and grapefruit that Carlos G. Moscoso, of the University of Puerto Rico, described in 1956 in the mountains of Utuado. It is also eaten in segments: the peel is thick but comes off easily."]
+    }
   }
 );
